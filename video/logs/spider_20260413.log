@@ -1,0 +1,531 @@
+2026-04-13 17:03:41,750 [INFO] 配置已加载: C:\Users\admin\Desktop\爬虫测试\video\config.yaml
+2026-04-13 17:03:41,759 [INFO] 数据库初始化完成: C:\Users\admin\Desktop\爬虫测试\video\data\movies.db
+2026-04-13 17:03:41,759 [INFO] 爬虫启动 | 抓取间隔: 30 分钟 | 分类数: 2
+2026-04-13 17:03:42,782 [INFO] [Level 1] 访问分类页: https://www.stonelodgeacademy.com/movie/
+2026-04-13 17:03:52,807 [ERROR] [Level 1] 分类页抓取失败: https://www.stonelodgeacademy.com/movie/ — Page.goto: net::ERR_CONNECTION_CLOSED at https://www.stonelodgeacademy.com/movie/
+Call log:
+  - navigating to "https://www.stonelodgeacademy.com/movie/", waiting until "domcontentloaded"
+
+2026-04-13 17:03:52,809 [INFO] [Level 1] 访问分类页: https://www.stonelodgeacademy.com/anime/
+2026-04-13 17:04:02,833 [ERROR] [Level 1] 分类页抓取失败: https://www.stonelodgeacademy.com/anime/ — Page.goto: net::ERR_CONNECTION_CLOSED at https://www.stonelodgeacademy.com/anime/
+Call log:
+  - navigating to "https://www.stonelodgeacademy.com/anime/", waiting until "domcontentloaded"
+
+2026-04-13 17:04:02,893 [INFO] 本轮抓取完成
+2026-04-13 17:04:02,893 [INFO] 下次抓取将在 30 分钟后开始...
+2026-04-13 17:11:14,015 [INFO] 收到终止信号，爬虫退出
+2026-04-13 17:15:47,503 [INFO] 配置已加载: C:\Users\admin\Desktop\爬虫测试\video\config.yaml
+2026-04-13 17:15:47,505 [INFO] 数据库初始化完成: C:\Users\admin\Desktop\爬虫测试\video\data\movies.db
+2026-04-13 17:15:47,506 [INFO] 爬虫启动 | 抓取间隔: 30 分钟 | 分类数: 2
+2026-04-13 17:15:48,906 [INFO] [Level 1] 访问分类页: https://www.stonelodgeacademy.com/movie/
+2026-04-13 17:15:50,330 [WARNING] [Level 1] 分类页未提取到任何影片: https://www.stonelodgeacademy.com/movie/
+2026-04-13 17:15:50,331 [INFO] [Level 1] 访问分类页: https://www.stonelodgeacademy.com/anime/
+2026-04-13 17:15:50,636 [WARNING] [Level 1] 分类页未提取到任何影片: https://www.stonelodgeacademy.com/anime/
+2026-04-13 17:15:50,834 [INFO] 本轮抓取完成
+2026-04-13 17:15:50,834 [INFO] 下次抓取将在 30 分钟后开始...
+2026-04-13 17:17:35,720 [INFO] 收到终止信号，爬虫退出
+2026-04-13 17:19:02,027 [INFO] 配置已加载: C:\Users\admin\Desktop\爬虫测试\video\config.yaml
+2026-04-13 17:19:02,029 [INFO] 数据库初始化完成: C:\Users\admin\Desktop\爬虫测试\video\data\movies.db
+2026-04-13 17:19:02,029 [INFO] 爬虫启动 | 抓取间隔: 30 分钟 | 分类数: 2
+2026-04-13 17:19:03,020 [INFO] [Level 1] 访问分类页: https://www.stonelodgeacademy.com/movie/
+2026-04-13 17:19:21,812 [INFO] [Level 1] 当前页面标题: 电影 - 达达兔影院
+2026-04-13 17:19:22,280 [INFO] [Level 1] 使用选择器 'a[href*='/movie/']' 找到 37 个项目
+2026-04-13 17:19:27,066 [INFO] [Level 2] 嗅探页面: https://www.stonelodgeacademy.com/movie/
+2026-04-13 17:19:27,146 [INFO] [Level 2] 找到播放链接: https://www.stonelodgeacademy.com/movie/?year=2021
+2026-04-13 17:19:31,245 [INFO] [Level 3] 提取视频源: https://www.stonelodgeacademy.com/movie/?year=2021
+2026-04-13 17:19:46,472 [WARNING] [Level 3] 未捕获到视频流: https://www.stonelodgeacademy.com/movie/?year=2021
+2026-04-13 17:19:46,481 [INFO] 已保存: 电影 | 
+2026-04-13 17:19:50,456 [INFO] [Level 2] 嗅探页面: https://www.stonelodgeacademy.com/movie/jiangshicanjiang2.html
+2026-04-13 17:19:50,738 [INFO] [Level 2] 找到播放链接: https://www.stonelodgeacademy.com/play/jiangshicanjiang2-1.html
+2026-04-13 17:19:54,801 [INFO] [Level 3] 提取视频源: https://www.stonelodgeacademy.com/play/jiangshicanjiang2-1.html
+2026-04-13 17:19:58,966 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/bYEv1Gpb/index.m3u8
+2026-04-13 17:19:58,971 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/bYEv1Gpb/index.m3u8
+2026-04-13 17:19:59,370 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/hls/bYEv1Gpb/index.m3u8
+2026-04-13 17:20:16,488 [INFO] [Level 3] 最终视频源: https://v.gsuus.com/play/bYEv1Gpb/index.m3u8
+2026-04-13 17:20:16,494 [INFO] 已保存: HD
+HD | https://v.gsuus.com/play/bYEv1Gpb/index.m3u8
+2026-04-13 17:20:21,201 [INFO] [Level 2] 嗅探页面: https://www.stonelodgeacademy.com/movie/bushezheshuo.html
+2026-04-13 17:20:21,461 [INFO] [Level 2] 找到播放链接: https://www.stonelodgeacademy.com/play/bushezheshuo-1.html
+2026-04-13 17:20:25,083 [INFO] [Level 3] 提取视频源: https://www.stonelodgeacademy.com/play/bushezheshuo-1.html
+2026-04-13 17:20:25,557 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/dPNZOxna/index.m3u8
+2026-04-13 17:20:25,562 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/dPNZOxna/index.m3u8
+2026-04-13 17:20:26,342 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/hls/dPNZOxna/index.m3u8
+2026-04-13 17:20:45,349 [INFO] [Level 3] 最终视频源: https://v.gsuus.com/play/dPNZOxna/index.m3u8
+2026-04-13 17:20:45,354 [INFO] 已保存: HD
+HD | https://v.gsuus.com/play/dPNZOxna/index.m3u8
+2026-04-13 17:20:48,629 [INFO] [Level 2] 嗅探页面: https://www.stonelodgeacademy.com/movie/shengsisusong.html
+2026-04-13 17:20:49,275 [INFO] [Level 2] 找到播放链接: https://www.stonelodgeacademy.com/play/shengsisusong-1.html
+2026-04-13 17:20:52,237 [INFO] [Level 3] 提取视频源: https://www.stonelodgeacademy.com/play/shengsisusong-1.html
+2026-04-13 17:20:54,321 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/dL98KNje/index.m3u8
+2026-04-13 17:20:54,944 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/hls/dL98KNje/index.m3u8
+2026-04-13 17:21:12,587 [INFO] [Level 3] 最终视频源: https://v.gsuus.com/play/dL98KNje/index.m3u8
+2026-04-13 17:21:12,603 [INFO] 已保存: HD
+HD | https://v.gsuus.com/play/dL98KNje/index.m3u8
+2026-04-13 17:21:15,303 [INFO] [Level 2] 嗅探页面: https://www.stonelodgeacademy.com/movie/wujianzhinu.html
+2026-04-13 17:21:15,612 [INFO] [Level 2] 找到播放链接: https://www.stonelodgeacademy.com/play/wujianzhinu-1.html
+2026-04-13 17:21:17,783 [INFO] [Level 3] 提取视频源: https://www.stonelodgeacademy.com/play/wujianzhinu-1.html
+2026-04-13 17:21:19,230 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/bo2QGpka/index.m3u8
+2026-04-13 17:21:19,236 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/bo2QGpka/index.m3u8
+2026-04-13 17:21:22,338 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/hls/bo2QGpka/index.m3u8
+2026-04-13 17:21:38,174 [INFO] [Level 3] 最终视频源: https://v.gsuus.com/play/bo2QGpka/index.m3u8
+2026-04-13 17:21:38,198 [INFO] 已保存: HD
+HD | https://v.gsuus.com/play/bo2QGpka/index.m3u8
+2026-04-13 17:21:42,728 [INFO] [Level 2] 嗅探页面: https://www.stonelodgeacademy.com/movie/daokeluomiou.html
+2026-04-13 17:21:43,407 [INFO] [Level 2] 找到播放链接: https://www.stonelodgeacademy.com/play/daokeluomiou-1.html
+2026-04-13 17:21:47,152 [INFO] [Level 3] 提取视频源: https://www.stonelodgeacademy.com/play/daokeluomiou-1.html
+2026-04-13 17:21:47,704 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/eER9YOla/index.m3u8
+2026-04-13 17:21:48,652 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/hls/eER9YOla/index.m3u8
+2026-04-13 17:22:07,461 [INFO] [Level 3] 最终视频源: https://v.gsuus.com/play/eER9YOla/index.m3u8
+2026-04-13 17:22:07,477 [INFO] 已保存: HD
+HD | https://v.gsuus.com/play/eER9YOla/index.m3u8
+2026-04-13 17:22:10,597 [INFO] [Level 2] 嗅探页面: https://www.stonelodgeacademy.com/movie/chaojimaliouyinhedadianying.html
+2026-04-13 17:22:11,000 [INFO] [Level 2] 找到播放链接: https://www.stonelodgeacademy.com/play/chaojimaliouyinhedadianying-1.html
+2026-04-13 17:22:14,400 [INFO] [Level 3] 提取视频源: https://www.stonelodgeacademy.com/play/chaojimaliouyinhedadianying-1.html
+2026-04-13 17:22:15,055 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/dR6oQ7Vd/index.m3u8
+2026-04-13 17:22:15,384 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/hls/dR6oQ7Vd/index.m3u8
+2026-04-13 17:22:34,829 [INFO] [Level 3] 最终视频源: https://v.gsuus.com/play/dR6oQ7Vd/index.m3u8
+2026-04-13 17:22:34,845 [INFO] 已保存: HD
+HD | https://v.gsuus.com/play/dR6oQ7Vd/index.m3u8
+2026-04-13 17:22:38,850 [INFO] [Level 2] 嗅探页面: https://www.stonelodgeacademy.com/movie/gaier-huangzhuanlu.html
+2026-04-13 17:22:39,656 [INFO] [Level 2] 找到播放链接: https://www.stonelodgeacademy.com/play/gaier-huangzhuanlu-1.html
+2026-04-13 17:22:43,790 [INFO] [Level 3] 提取视频源: https://www.stonelodgeacademy.com/play/gaier-huangzhuanlu-1.html
+2026-04-13 17:22:45,111 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/bkRZYRva/index.m3u8
+2026-04-13 17:22:45,962 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/hls/bkRZYRva/index.m3u8
+2026-04-13 17:23:06,018 [INFO] [Level 3] 最终视频源: https://v.gsuus.com/play/bkRZYRva/index.m3u8
+2026-04-13 17:23:06,041 [INFO] 已保存: HD
+HD | https://v.gsuus.com/play/bkRZYRva/index.m3u8
+2026-04-13 17:23:11,007 [INFO] [Level 2] 嗅探页面: https://www.stonelodgeacademy.com/movie/baqianliluyunheyue.html
+2026-04-13 17:23:11,438 [INFO] [Level 2] 找到播放链接: https://www.stonelodgeacademy.com/play/baqianliluyunheyue-1.html
+2026-04-13 17:23:16,103 [INFO] [Level 3] 提取视频源: https://www.stonelodgeacademy.com/play/baqianliluyunheyue-1.html
+2026-04-13 17:23:16,677 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/av2oAQXa/index.m3u8
+2026-04-13 17:23:17,367 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/hls/av2oAQXa/index.m3u8
+2026-04-13 17:23:37,536 [INFO] [Level 3] 最终视频源: https://v.gsuus.com/play/av2oAQXa/index.m3u8
+2026-04-13 17:23:37,556 [INFO] 已保存: HD
+HD | https://v.gsuus.com/play/av2oAQXa/index.m3u8
+2026-04-13 17:23:40,570 [INFO] [Level 2] 嗅探页面: https://www.stonelodgeacademy.com/movie/zhunbeihaolemei2-wolaile.html
+2026-04-13 17:23:40,845 [INFO] [Level 2] 找到播放链接: https://www.stonelodgeacademy.com/play/zhunbeihaolemei2-wolaile-1.html
+2026-04-13 17:23:43,393 [INFO] [Level 3] 提取视频源: https://www.stonelodgeacademy.com/play/zhunbeihaolemei2-wolaile-1.html
+2026-04-13 17:23:43,967 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/e312Z44b/index.m3u8
+2026-04-13 17:23:44,570 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/hls/e312Z44b/index.m3u8
+2026-04-13 17:24:04,862 [INFO] [Level 3] 最终视频源: https://v.gsuus.com/play/e312Z44b/index.m3u8
+2026-04-13 17:24:04,884 [INFO] 已保存: HD
+HD | https://v.gsuus.com/play/e312Z44b/index.m3u8
+2026-04-13 17:24:07,928 [INFO] [Level 2] 嗅探页面: https://www.stonelodgeacademy.com/movie/weidadejuexing.html
+2026-04-13 17:24:08,981 [INFO] [Level 2] 找到播放链接: https://www.stonelodgeacademy.com/play/weidadejuexing-1.html
+2026-04-13 17:24:12,086 [INFO] [Level 3] 提取视频源: https://www.stonelodgeacademy.com/play/weidadejuexing-1.html
+2026-04-13 17:24:12,672 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/bkRZYMXa/index.m3u8
+2026-04-13 17:24:13,308 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/hls/bkRZYMXa/index.m3u8
+2026-04-13 17:24:32,455 [INFO] [Level 3] 最终视频源: https://v.gsuus.com/play/bkRZYMXa/index.m3u8
+2026-04-13 17:24:32,470 [INFO] 已保存: HD
+HD | https://v.gsuus.com/play/bkRZYMXa/index.m3u8
+2026-04-13 17:24:36,091 [INFO] [Level 2] 嗅探页面: https://www.stonelodgeacademy.com/movie/qijiuzhishi-fushidaijin.html
+2026-04-13 17:24:36,513 [INFO] [Level 2] 找到播放链接: https://www.stonelodgeacademy.com/play/qijiuzhishi-fushidaijin-1.html
+2026-04-13 17:24:38,977 [INFO] [Level 3] 提取视频源: https://www.stonelodgeacademy.com/play/qijiuzhishi-fushidaijin-1.html
+2026-04-13 17:24:39,615 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/av2g42ga/index.m3u8
+2026-04-13 17:24:39,969 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/hls/av2g42ga/index.m3u8
+2026-04-13 17:25:01,287 [INFO] [Level 3] 最终视频源: https://v.gsuus.com/play/av2g42ga/index.m3u8
+2026-04-13 17:25:01,302 [INFO] 已保存: HD
+HD | https://v.gsuus.com/play/av2g42ga/index.m3u8
+2026-04-13 17:25:06,186 [INFO] [Level 2] 嗅探页面: https://www.stonelodgeacademy.com/movie/zuiyoulujing.html
+2026-04-13 17:25:06,508 [INFO] [Level 2] 找到播放链接: https://www.stonelodgeacademy.com/play/zuiyoulujing-1.html
+2026-04-13 17:25:10,887 [INFO] [Level 3] 提取视频源: https://www.stonelodgeacademy.com/play/zuiyoulujing-1.html
+2026-04-13 17:25:11,530 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/egJLRokd/index.m3u8
+2026-04-13 17:25:13,529 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/hls/egJLRokd/index.m3u8
+2026-04-13 17:25:33,219 [INFO] [Level 3] 最终视频源: https://v.gsuus.com/play/egJLRokd/index.m3u8
+2026-04-13 17:25:33,227 [INFO] 已保存: HD
+HD | https://v.gsuus.com/play/egJLRokd/index.m3u8
+2026-04-13 17:25:36,386 [INFO] [Level 2] 嗅探页面: https://www.stonelodgeacademy.com/movie/xijieliangyuan-2.html
+2026-04-13 17:25:36,887 [INFO] [Level 2] 找到播放链接: https://www.stonelodgeacademy.com/play/xijieliangyuan-2-1.html
+2026-04-13 17:25:41,433 [INFO] [Level 3] 提取视频源: https://www.stonelodgeacademy.com/play/xijieliangyuan-2-1.html
+2026-04-13 17:25:42,041 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/bo2Q3Gja/index.m3u8
+2026-04-13 17:25:42,386 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/hls/bo2Q3Gja/index.m3u8
+2026-04-13 17:26:03,698 [INFO] [Level 3] 最终视频源: https://v.gsuus.com/play/bo2Q3Gja/index.m3u8
+2026-04-13 17:26:03,714 [INFO] 已保存: HD
+HD | https://v.gsuus.com/play/bo2Q3Gja/index.m3u8
+2026-04-13 17:26:06,266 [INFO] [Level 2] 嗅探页面: https://www.stonelodgeacademy.com/movie/jujizhiwang.html
+2026-04-13 17:26:06,553 [INFO] [Level 2] 找到播放链接: https://www.stonelodgeacademy.com/play/jujizhiwang-1.html
+2026-04-13 17:26:11,466 [INFO] [Level 3] 提取视频源: https://www.stonelodgeacademy.com/play/jujizhiwang-1.html
+2026-04-13 17:26:12,937 [INFO] [Level 3] 捕获到视频流: https://vodcnd13.myqqdd.com/20260411/f11NmSXH/index.m3u8
+2026-04-13 17:26:13,315 [INFO] [Level 3] 捕获到视频流: https://vodcnd13.myqqdd.com/20260411/f11NmSXH/2139kb/hls/index.m3u8
+2026-04-13 17:26:32,873 [INFO] [Level 3] 最终视频源: https://vodcnd13.myqqdd.com/20260411/f11NmSXH/index.m3u8
+2026-04-13 17:26:32,889 [INFO] 已保存: HD
+HD | https://vodcnd13.myqqdd.com/20260411/f11NmSXH/index.m3u8
+2026-04-13 17:26:35,443 [INFO] [Level 2] 嗅探页面: https://www.stonelodgeacademy.com/movie/wodewaigongzhanba.html
+2026-04-13 17:26:36,546 [INFO] [Level 2] 找到播放链接: https://www.stonelodgeacademy.com/play/wodewaigongzhanba-1.html
+2026-04-13 17:26:41,386 [INFO] [Level 3] 提取视频源: https://www.stonelodgeacademy.com/play/wodewaigongzhanba-1.html
+2026-04-13 17:26:41,951 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/dR6oppRd/index.m3u8
+2026-04-13 17:26:42,310 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/hls/dR6oppRd/index.m3u8
+2026-04-13 17:27:03,699 [INFO] [Level 3] 最终视频源: https://v.gsuus.com/play/dR6oppRd/index.m3u8
+2026-04-13 17:27:03,714 [INFO] 已保存: HD
+HD | https://v.gsuus.com/play/dR6oppRd/index.m3u8
+2026-04-13 17:27:08,622 [INFO] [Level 2] 嗅探页面: https://www.stonelodgeacademy.com/movie/rongmaoshaji.html
+2026-04-13 17:27:09,375 [INFO] [Level 2] 找到播放链接: https://www.stonelodgeacademy.com/play/rongmaoshaji-1.html
+2026-04-13 17:27:12,768 [INFO] [Level 3] 提取视频源: https://www.stonelodgeacademy.com/play/rongmaoshaji-1.html
+2026-04-13 17:27:13,718 [INFO] [Level 3] 捕获到视频流: https://vodcnd03.myqqdd.com/20260413/VNjwi6nx/index.m3u8
+2026-04-13 17:27:14,161 [INFO] [Level 3] 捕获到视频流: https://vodcnd03.myqqdd.com/20260413/VNjwi6nx/2897kb/hls/index.m3u8
+2026-04-13 17:27:35,040 [INFO] [Level 3] 最终视频源: https://vodcnd03.myqqdd.com/20260413/VNjwi6nx/index.m3u8
+2026-04-13 17:27:35,060 [INFO] 已保存: HD
+HD | https://vodcnd03.myqqdd.com/20260413/VNjwi6nx/index.m3u8
+2026-04-13 17:27:37,351 [INFO] [Level 2] 嗅探页面: https://www.stonelodgeacademy.com/movie/rengechouqian.html
+2026-04-13 17:27:37,855 [INFO] [Level 2] 找到播放链接: https://www.stonelodgeacademy.com/play/rengechouqian-1.html
+2026-04-13 17:27:40,612 [INFO] [Level 3] 提取视频源: https://www.stonelodgeacademy.com/play/rengechouqian-1.html
+2026-04-13 17:27:41,221 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/dL98jj4e/index.m3u8
+2026-04-13 17:27:42,947 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/hls/dL98jj4e/index.m3u8
+2026-04-13 17:28:02,990 [INFO] [Level 3] 最终视频源: https://v.gsuus.com/play/dL98jj4e/index.m3u8
+2026-04-13 17:28:03,006 [INFO] 已保存: HD
+HD | https://v.gsuus.com/play/dL98jj4e/index.m3u8
+2026-04-13 17:28:05,776 [INFO] [Level 2] 嗅探页面: https://www.stonelodgeacademy.com/movie/linlisharenkuang.html
+2026-04-13 17:28:06,209 [INFO] [Level 2] 找到播放链接: https://www.stonelodgeacademy.com/play/linlisharenkuang-1.html
+2026-04-13 17:28:11,005 [INFO] [Level 3] 提取视频源: https://www.stonelodgeacademy.com/play/linlisharenkuang-1.html
+2026-04-13 17:28:11,710 [INFO] [Level 3] 捕获到视频流: https://vodcnd03.myqqdd.com/20260413/BeqRPcSM/index.m3u8
+2026-04-13 17:28:12,180 [INFO] [Level 3] 捕获到视频流: https://vodcnd03.myqqdd.com/20260413/BeqRPcSM/2901kb/hls/index.m3u8
+2026-04-13 17:28:32,480 [INFO] [Level 3] 最终视频源: https://vodcnd03.myqqdd.com/20260413/BeqRPcSM/index.m3u8
+2026-04-13 17:28:32,495 [INFO] 已保存: HD
+HD | https://vodcnd03.myqqdd.com/20260413/BeqRPcSM/index.m3u8
+2026-04-13 17:28:36,340 [INFO] [Level 2] 嗅探页面: https://www.stonelodgeacademy.com/movie/renminyingxiong.html
+2026-04-13 17:28:36,802 [INFO] [Level 2] 找到播放链接: https://www.stonelodgeacademy.com/play/renminyingxiong-1.html
+2026-04-13 17:28:39,728 [INFO] [Level 3] 提取视频源: https://www.stonelodgeacademy.com/play/renminyingxiong-1.html
+2026-04-13 17:28:41,347 [INFO] [Level 3] 捕获到视频流: https://vodcnd05.myqqdd.com/20260412/INxXtWka/index.m3u8
+2026-04-13 17:28:42,179 [INFO] [Level 3] 捕获到视频流: https://vodcnd05.myqqdd.com/20260412/INxXtWka/index.m3u8
+2026-04-13 17:28:42,776 [INFO] [Level 3] 捕获到视频流: https://vodcnd05.myqqdd.com/20260412/INxXtWka/3156kb/hls/index.m3u8
+2026-04-13 17:29:02,327 [INFO] [Level 3] 最终视频源: https://vodcnd05.myqqdd.com/20260412/INxXtWka/index.m3u8
+2026-04-13 17:29:02,350 [INFO] 已保存: HD
+HD | https://vodcnd05.myqqdd.com/20260412/INxXtWka/index.m3u8
+2026-04-13 17:29:07,038 [INFO] [Level 2] 嗅探页面: https://www.stonelodgeacademy.com/movie/renminyingxiong2026.html
+2026-04-13 17:29:07,315 [INFO] [Level 2] 找到播放链接: https://www.stonelodgeacademy.com/play/renminyingxiong2026-1.html
+2026-04-13 17:29:12,147 [INFO] [Level 3] 提取视频源: https://www.stonelodgeacademy.com/play/renminyingxiong2026-1.html
+2026-04-13 17:29:13,979 [INFO] [Level 3] 捕获到视频流: https://hn.bfvvs.com/play/en5rEk5d/index.m3u8
+2026-04-13 17:29:14,053 [INFO] [Level 3] 捕获到视频流: https://hn.bfvvs.com/play/hls/en5rEk5d/index.m3u8
+2026-04-13 17:29:34,696 [INFO] [Level 3] 最终视频源: https://hn.bfvvs.com/play/en5rEk5d/index.m3u8
+2026-04-13 17:29:34,710 [INFO] 已保存: HD
+HD | https://hn.bfvvs.com/play/en5rEk5d/index.m3u8
+2026-04-13 17:29:37,353 [INFO] [Level 2] 嗅探页面: https://www.stonelodgeacademy.com/movie/huajian-2.html
+2026-04-13 17:29:49,823 [INFO] [Level 2] 找到播放链接: https://www.stonelodgeacademy.com/play/huajian-2-1.html
+2026-04-13 17:29:52,981 [INFO] [Level 3] 提取视频源: https://www.stonelodgeacademy.com/play/huajian-2-1.html
+2026-04-13 17:29:54,441 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/e5y920qe/index.m3u8
+2026-04-13 17:29:55,034 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/hls/e5y920qe/index.m3u8
+2026-04-13 17:30:15,138 [INFO] [Level 3] 最终视频源: https://v.gsuus.com/play/e5y920qe/index.m3u8
+2026-04-13 17:30:15,161 [INFO] 已保存: HD
+HD | https://v.gsuus.com/play/e5y920qe/index.m3u8
+2026-04-13 17:30:17,915 [INFO] [Level 2] 嗅探页面: https://www.stonelodgeacademy.com/movie/nihuowo.html
+2026-04-13 17:30:18,266 [INFO] [Level 2] 找到播放链接: https://www.stonelodgeacademy.com/play/nihuowo-1.html
+2026-04-13 17:30:22,284 [INFO] [Level 3] 提取视频源: https://www.stonelodgeacademy.com/play/nihuowo-1.html
+2026-04-13 17:30:23,225 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/av2oPLLa/index.m3u8
+2026-04-13 17:30:23,810 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/hls/av2oPLLa/index.m3u8
+2026-04-13 17:30:44,719 [INFO] [Level 3] 最终视频源: https://v.gsuus.com/play/av2oPLLa/index.m3u8
+2026-04-13 17:30:44,735 [INFO] 已保存: HD
+HD | https://v.gsuus.com/play/av2oPLLa/index.m3u8
+2026-04-13 17:30:48,911 [INFO] [Level 2] 嗅探页面: https://www.stonelodgeacademy.com/movie/lieshahongseshiyue.html
+2026-04-13 17:30:49,266 [INFO] [Level 2] 找到播放链接: https://www.stonelodgeacademy.com/play/lieshahongseshiyue-1.html
+2026-04-13 17:30:52,373 [INFO] [Level 3] 提取视频源: https://www.stonelodgeacademy.com/play/lieshahongseshiyue-1.html
+2026-04-13 17:30:53,505 [INFO] [Level 3] 捕获到视频流: https://vodcnd02.myqqdd.com/20260411/Tm4qMcWC/index.m3u8
+2026-04-13 17:30:53,922 [INFO] [Level 3] 捕获到视频流: https://vodcnd02.myqqdd.com/20260411/Tm4qMcWC/868kb/hls/index.m3u8
+2026-04-13 17:31:14,095 [INFO] [Level 3] 最终视频源: https://vodcnd02.myqqdd.com/20260411/Tm4qMcWC/index.m3u8
+2026-04-13 17:31:14,116 [INFO] 已保存: HD
+HD | https://vodcnd02.myqqdd.com/20260411/Tm4qMcWC/index.m3u8
+2026-04-13 17:31:18,905 [INFO] [Level 2] 嗅探页面: https://www.stonelodgeacademy.com/movie/linghuncao.html
+2026-04-13 17:31:19,256 [INFO] [Level 2] 找到播放链接: https://www.stonelodgeacademy.com/play/linghuncao-1.html
+2026-04-13 17:31:22,940 [INFO] [Level 3] 提取视频源: https://www.stonelodgeacademy.com/play/linghuncao-1.html
+2026-04-13 17:31:49,652 [INFO] [Level 3] 捕获到视频流: https://vodcnd02.myqqdd.com/20260411/LZIiT9dv/index.m3u8
+2026-04-13 17:31:50,089 [INFO] [Level 3] 捕获到视频流: https://vodcnd02.myqqdd.com/20260411/LZIiT9dv/3215kb/hls/index.m3u8
+2026-04-13 17:32:11,335 [INFO] [Level 3] 最终视频源: https://vodcnd02.myqqdd.com/20260411/LZIiT9dv/index.m3u8
+2026-04-13 17:32:11,346 [INFO] 已保存: HD
+HD | https://vodcnd02.myqqdd.com/20260411/LZIiT9dv/index.m3u8
+2026-04-13 17:32:13,563 [INFO] [Level 2] 嗅探页面: https://www.stonelodgeacademy.com/movie/lusiheyalikesi.html
+2026-04-13 17:32:13,885 [INFO] [Level 2] 找到播放链接: https://www.stonelodgeacademy.com/play/lusiheyalikesi-1.html
+2026-04-13 17:32:16,141 [INFO] [Level 3] 提取视频源: https://www.stonelodgeacademy.com/play/lusiheyalikesi-1.html
+2026-04-13 17:32:16,978 [INFO] [Level 3] 捕获到视频流: https://vodcnd02.myqqdd.com/20260411/mdSpjnCy/index.m3u8
+2026-04-13 17:32:17,603 [INFO] [Level 3] 捕获到视频流: https://vodcnd02.myqqdd.com/20260411/mdSpjnCy/501kb/hls/index.m3u8
+2026-04-13 17:32:38,434 [INFO] [Level 3] 最终视频源: https://vodcnd02.myqqdd.com/20260411/mdSpjnCy/index.m3u8
+2026-04-13 17:32:38,458 [INFO] 已保存: HD
+HD | https://vodcnd02.myqqdd.com/20260411/mdSpjnCy/index.m3u8
+2026-04-13 17:32:43,202 [INFO] [Level 2] 嗅探页面: https://www.stonelodgeacademy.com/movie/luanzhan.html
+2026-04-13 17:32:43,438 [INFO] [Level 2] 找到播放链接: https://www.stonelodgeacademy.com/play/luanzhan-1.html
+2026-04-13 17:32:48,075 [INFO] [Level 3] 提取视频源: https://www.stonelodgeacademy.com/play/luanzhan-1.html
+2026-04-13 17:32:48,990 [INFO] [Level 3] 捕获到视频流: https://vodcnd02.myqqdd.com/20260411/OcnJMaWI/index.m3u8
+2026-04-13 17:32:49,036 [INFO] [Level 3] 捕获到视频流: https://vodcnd02.myqqdd.com/20260411/OcnJMaWI/index.m3u8
+2026-04-13 17:32:49,824 [INFO] [Level 3] 捕获到视频流: https://vodcnd02.myqqdd.com/20260411/OcnJMaWI/1170kb/hls/index.m3u8
+2026-04-13 17:33:10,430 [INFO] [Level 3] 最终视频源: https://vodcnd02.myqqdd.com/20260411/OcnJMaWI/index.m3u8
+2026-04-13 17:33:10,447 [INFO] 已保存: HD
+HD | https://vodcnd02.myqqdd.com/20260411/OcnJMaWI/index.m3u8
+2026-04-13 17:33:12,645 [INFO] [Level 2] 嗅探页面: https://www.stonelodgeacademy.com/movie/naanaashenqucun.html
+2026-04-13 17:33:12,888 [INFO] [Level 2] 找到播放链接: https://www.stonelodgeacademy.com/play/naanaashenqucun-1.html
+2026-04-13 17:33:16,736 [INFO] [Level 3] 提取视频源: https://www.stonelodgeacademy.com/play/naanaashenqucun-1.html
+2026-04-13 17:33:17,359 [INFO] [Level 3] 捕获到视频流: https://vodcnd02.myqqdd.com/20260411/efJYghTZ/index.m3u8
+2026-04-13 17:33:17,766 [INFO] [Level 3] 捕获到视频流: https://vodcnd02.myqqdd.com/20260411/efJYghTZ/1456kb/hls/index.m3u8
+2026-04-13 17:33:38,137 [INFO] [Level 3] 最终视频源: https://vodcnd02.myqqdd.com/20260411/efJYghTZ/index.m3u8
+2026-04-13 17:33:38,154 [INFO] 已保存: HD
+HD | https://vodcnd02.myqqdd.com/20260411/efJYghTZ/index.m3u8
+2026-04-13 17:33:42,126 [INFO] [Level 2] 嗅探页面: https://www.stonelodgeacademy.com/movie/qingshi2014.html
+2026-04-13 17:33:42,587 [INFO] [Level 2] 找到播放链接: https://www.stonelodgeacademy.com/play/qingshi2014-1.html
+2026-04-13 17:33:47,238 [INFO] [Level 3] 提取视频源: https://www.stonelodgeacademy.com/play/qingshi2014-1.html
+2026-04-13 17:33:48,410 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/bkRZAOYa/index.m3u8
+2026-04-13 17:33:49,047 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/hls/bkRZAOYa/index.m3u8
+2026-04-13 17:34:09,545 [INFO] [Level 3] 最终视频源: https://v.gsuus.com/play/bkRZAOYa/index.m3u8
+2026-04-13 17:34:09,563 [INFO] 已保存: HD
+HD | https://v.gsuus.com/play/bkRZAOYa/index.m3u8
+2026-04-13 17:34:14,158 [INFO] [Level 2] 嗅探页面: https://www.stonelodgeacademy.com/movie/daocaoren.html
+2026-04-13 17:34:18,075 [INFO] [Level 2] 找到播放链接: https://www.stonelodgeacademy.com/play/daocaoren-1.html
+2026-04-13 17:34:22,191 [INFO] [Level 3] 提取视频源: https://www.stonelodgeacademy.com/play/daocaoren-1.html
+2026-04-13 17:34:23,496 [INFO] [Level 3] 捕获到视频流: https://vodcnd02.myqqdd.com/20260411/8F1w0fqm/index.m3u8
+2026-04-13 17:34:23,905 [INFO] [Level 3] 捕获到视频流: https://vodcnd02.myqqdd.com/20260411/8F1w0fqm/550kb/hls/index.m3u8
+2026-04-13 17:34:45,069 [INFO] [Level 3] 最终视频源: https://vodcnd02.myqqdd.com/20260411/8F1w0fqm/index.m3u8
+2026-04-13 17:34:45,088 [INFO] 已保存: HD
+HD | https://vodcnd02.myqqdd.com/20260411/8F1w0fqm/index.m3u8
+2026-04-13 17:34:49,620 [INFO] [Level 2] 嗅探页面: https://www.stonelodgeacademy.com/movie/jinbidao-guoyuban.html
+2026-04-13 17:34:49,850 [INFO] [Level 2] 找到播放链接: https://www.stonelodgeacademy.com/play/jinbidao-guoyuban-1.html
+2026-04-13 17:34:53,757 [INFO] [Level 3] 提取视频源: https://www.stonelodgeacademy.com/play/jinbidao-guoyuban-1.html
+2026-04-13 17:34:54,569 [INFO] [Level 3] 捕获到视频流: https://vodcnd05.myqqdd.com/20260411/5d8GuB0U/index.m3u8
+2026-04-13 17:34:55,042 [INFO] [Level 3] 捕获到视频流: https://vodcnd05.myqqdd.com/20260411/5d8GuB0U/951kb/hls/index.m3u8
+2026-04-13 17:35:15,332 [INFO] [Level 3] 最终视频源: https://vodcnd05.myqqdd.com/20260411/5d8GuB0U/index.m3u8
+2026-04-13 17:35:15,348 [INFO] 已保存: HD
+HD | https://vodcnd05.myqqdd.com/20260411/5d8GuB0U/index.m3u8
+2026-04-13 17:35:19,007 [INFO] [Level 2] 嗅探页面: https://www.stonelodgeacademy.com/movie/fuyingzhixia.html
+2026-04-13 17:35:19,240 [INFO] [Level 2] 找到播放链接: https://www.stonelodgeacademy.com/play/fuyingzhixia-1.html
+2026-04-13 17:35:22,673 [INFO] [Level 3] 提取视频源: https://www.stonelodgeacademy.com/play/fuyingzhixia-1.html
+2026-04-13 17:35:23,846 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/bmZQDRGd/index.m3u8
+2026-04-13 17:35:24,209 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/hls/bmZQDRGd/index.m3u8
+2026-04-13 17:35:42,917 [INFO] [Level 3] 最终视频源: https://v.gsuus.com/play/bmZQDRGd/index.m3u8
+2026-04-13 17:35:42,926 [INFO] 已保存: HD
+HD | https://v.gsuus.com/play/bmZQDRGd/index.m3u8
+2026-04-13 17:35:46,129 [INFO] [Level 2] 嗅探页面: https://www.stonelodgeacademy.com/movie/jiangjujiuyuan.html
+2026-04-13 17:35:46,964 [INFO] [Level 2] 找到播放链接: https://www.stonelodgeacademy.com/play/jiangjujiuyuan-1.html
+2026-04-13 17:35:51,838 [INFO] [Level 3] 提取视频源: https://www.stonelodgeacademy.com/play/jiangjujiuyuan-1.html
+2026-04-13 17:35:52,293 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/WZdPNwaK/index.m3u8
+2026-04-13 17:35:52,948 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/hls/WZdPNwaK/index.m3u8
+2026-04-13 17:36:12,144 [INFO] [Level 3] 最终视频源: https://v.gsuus.com/play/WZdPNwaK/index.m3u8
+2026-04-13 17:36:12,162 [INFO] 已保存: HD
+HD | https://v.gsuus.com/play/WZdPNwaK/index.m3u8
+2026-04-13 17:36:14,605 [INFO] [Level 2] 嗅探页面: https://www.stonelodgeacademy.com/movie/zhandaotulang2.html
+2026-04-13 17:36:14,863 [INFO] [Level 2] 找到播放链接: https://www.stonelodgeacademy.com/play/zhandaotulang2-1.html
+2026-04-13 17:36:18,531 [INFO] [Level 3] 提取视频源: https://www.stonelodgeacademy.com/play/zhandaotulang2-1.html
+2026-04-13 17:36:19,164 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/bqxYyzka/index.m3u8
+2026-04-13 17:36:19,688 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/hls/bqxYyzka/index.m3u8
+2026-04-13 17:36:38,943 [INFO] [Level 3] 最终视频源: https://v.gsuus.com/play/bqxYyzka/index.m3u8
+2026-04-13 17:36:38,959 [INFO] 已保存: HD
+HD | https://v.gsuus.com/play/bqxYyzka/index.m3u8
+2026-04-13 17:36:43,591 [INFO] [Level 2] 嗅探页面: https://www.stonelodgeacademy.com/movie/chunshenghuijia.html
+2026-04-13 17:36:43,983 [INFO] [Level 2] 找到播放链接: https://www.stonelodgeacademy.com/play/chunshenghuijia-1.html
+2026-04-13 17:36:48,225 [INFO] [Level 3] 提取视频源: https://www.stonelodgeacademy.com/play/chunshenghuijia-1.html
+2026-04-13 17:36:48,721 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/bqxYyzDa/index.m3u8
+2026-04-13 17:36:49,378 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/hls/bqxYyzDa/index.m3u8
+2026-04-13 17:37:01,945 [ERROR] [Level 3] 视频源提取失败: https://www.stonelodgeacademy.com/play/chunshenghuijia-1.html — : no running event loop
+2026-04-13 17:37:04,789 [INFO] 收到终止信号，爬虫退出
+2026-04-13 17:37:04,811 [ERROR] Future exception was never retrieved
+future: <Future finished exception=TargetClosedError('Target page, context or browser has been closed')>
+playwright._impl._errors.TargetClosedError: Target page, context or browser has been closed
+2026-04-13 17:40:44,006 [INFO] 配置已加载: C:\Users\admin\Desktop\爬虫测试\video\config.yaml
+2026-04-13 17:40:44,008 [INFO] 数据库初始化完成: C:\Users\admin\Desktop\爬虫测试\video\data\movies.db
+2026-04-13 17:40:44,008 [INFO] 爬虫启动 | 抓取间隔: 30 分钟 | 分类数: 2
+2026-04-13 17:40:45,178 [INFO] [Level 1] 访问分类页: https://www.stonelodgeacademy.com/movie/
+2026-04-13 17:41:04,219 [INFO] [Level 1] 当前页面标题: 电影 - 达达兔影院
+2026-04-13 17:41:04,689 [INFO] [Level 1] 使用选择器 'a[href*='/movie/']' 找到 37 个项目
+2026-04-13 17:41:07,794 [INFO] [Level 2] 嗅探页面: https://www.stonelodgeacademy.com/movie/chunshenghuijia.html
+2026-04-13 17:41:08,152 [INFO] [Level 2] 找到播放链接: https://www.stonelodgeacademy.com/play/chunshenghuijia-1.html
+2026-04-13 17:41:11,700 [INFO] [Level 3] 提取视频源: https://www.stonelodgeacademy.com/play/chunshenghuijia-1.html
+2026-04-13 17:41:12,806 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/bqxYyzDa/index.m3u8
+2026-04-13 17:41:13,961 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/bqxYyzDa/index.m3u8
+2026-04-13 17:41:14,658 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/hls/bqxYyzDa/index.m3u8
+2026-04-13 17:41:32,591 [INFO] [Level 3] 最终视频源: https://v.gsuus.com/play/bqxYyzDa/index.m3u8
+2026-04-13 17:41:32,609 [INFO] 已保存: HD
+HD | https://v.gsuus.com/play/bqxYyzDa/index.m3u8
+2026-04-13 17:41:32,610 [INFO] [下载] 开始: HD
+HD → https://v.gsuus.com/play/bqxYyzDa/index.m3u8
+2026-04-13 17:41:32,612 [ERROR] [下载] 未找到 yt-dlp，请确认已安装: pip install yt-dlp
+2026-04-13 17:41:35,516 [INFO] [Level 2] 嗅探页面: https://www.stonelodgeacademy.com/movie/shenyuanyingjiu.html
+2026-04-13 17:41:35,784 [INFO] [Level 2] 找到播放链接: https://www.stonelodgeacademy.com/play/shenyuanyingjiu-1.html
+2026-04-13 17:41:39,332 [INFO] [Level 3] 提取视频源: https://www.stonelodgeacademy.com/play/shenyuanyingjiu-1.html
+2026-04-13 17:41:40,507 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/e312MXxb/index.m3u8
+2026-04-13 17:41:40,508 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/e312MXxb/index.m3u8
+2026-04-13 17:41:41,217 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/hls/e312MXxb/index.m3u8
+2026-04-13 17:42:01,257 [INFO] [Level 3] 最终视频源: https://v.gsuus.com/play/e312MXxb/index.m3u8
+2026-04-13 17:42:01,266 [INFO] 已保存: HD
+HD | https://v.gsuus.com/play/e312MXxb/index.m3u8
+2026-04-13 17:42:01,266 [INFO] [下载] 开始: HD
+HD → https://v.gsuus.com/play/e312MXxb/index.m3u8
+2026-04-13 17:42:01,269 [ERROR] [下载] 未找到 yt-dlp，请确认已安装: pip install yt-dlp
+2026-04-13 17:42:05,319 [INFO] [Level 2] 嗅探页面: https://www.stonelodgeacademy.com/movie/daxueren.html
+2026-04-13 17:42:05,555 [INFO] [Level 2] 找到播放链接: https://www.stonelodgeacademy.com/play/daxueren-1.html
+2026-04-13 17:42:08,585 [INFO] [Level 3] 提取视频源: https://www.stonelodgeacademy.com/play/daxueren-1.html
+2026-04-13 17:42:10,927 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/bW67M0va/index.m3u8
+2026-04-13 17:42:11,564 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/hls/bW67M0va/index.m3u8
+2026-04-13 17:42:29,600 [INFO] [Level 3] 最终视频源: https://v.gsuus.com/play/bW67M0va/index.m3u8
+2026-04-13 17:42:29,617 [INFO] 已保存: HD
+HD | https://v.gsuus.com/play/bW67M0va/index.m3u8
+2026-04-13 17:42:29,617 [INFO] [下载] 开始: HD
+HD → https://v.gsuus.com/play/bW67M0va/index.m3u8
+2026-04-13 17:42:29,620 [ERROR] [下载] 未找到 yt-dlp，请确认已安装: pip install yt-dlp
+2026-04-13 17:42:29,621 [INFO] [Level 1] 访问分类页: https://www.stonelodgeacademy.com/anime/
+2026-04-13 17:42:47,889 [INFO] [Level 1] 当前页面标题: 动漫 - 达达兔影院
+2026-04-13 17:42:47,948 [INFO] [Level 1] 使用选择器 'a[href*='/movie/']' 找到 1 个项目
+2026-04-13 17:42:48,192 [INFO] 本轮抓取完成
+2026-04-13 17:42:48,192 [INFO] 下次抓取将在 30 分钟后开始...
+2026-04-13 17:43:32,827 [INFO] 收到终止信号，爬虫退出
+2026-04-13 17:45:57,575 [INFO] 配置已加载: C:\Users\admin\Desktop\爬虫测试\video\config.yaml
+2026-04-13 17:45:57,576 [INFO] 数据库初始化完成: C:\Users\admin\Desktop\爬虫测试\video\data\movies.db
+2026-04-13 17:45:57,576 [INFO] 爬虫启动 | 抓取间隔: 30 分钟 | 分类数: 2
+2026-04-13 17:45:58,618 [INFO] [Level 1] 访问分类页: https://www.stonelodgeacademy.com/movie/
+2026-04-13 17:46:17,706 [INFO] [Level 1] 当前页面标题: 电影 - 达达兔影院
+2026-04-13 17:46:18,237 [INFO] [Level 1] 使用选择器 'a[href*='/movie/']' 找到 37 个项目
+2026-04-13 17:46:18,239 [INFO] [Level 1] 访问分类页: https://www.stonelodgeacademy.com/anime/
+2026-04-13 17:46:36,600 [INFO] [Level 1] 当前页面标题: 动漫 - 达达兔影院
+2026-04-13 17:46:36,651 [INFO] [Level 1] 使用选择器 'a[href*='/movie/']' 找到 1 个项目
+2026-04-13 17:46:36,855 [INFO] 本轮抓取完成
+2026-04-13 17:46:36,855 [INFO] 下次抓取将在 30 分钟后开始...
+2026-04-13 17:50:06,828 [INFO] 收到终止信号，爬虫退出
+2026-04-13 17:50:14,343 [INFO] 配置已加载: C:\Users\admin\Desktop\爬虫测试\video\config.yaml
+2026-04-13 17:50:14,344 [INFO] 数据库初始化完成: C:\Users\admin\Desktop\爬虫测试\video\data\movies.db
+2026-04-13 17:50:14,344 [INFO] 爬虫启动 | 抓取间隔: 30 分钟 | 分类数: 2
+2026-04-13 17:50:15,371 [INFO] [Level 1] 访问分类页: https://www.stonelodgeacademy.com/movie/
+2026-04-13 17:50:21,433 [INFO] [Level 1] 当前页面标题: 电影 - 达达兔影院
+2026-04-13 17:50:21,860 [INFO] [Level 1] 使用选择器 'a.video-thumb' 找到 36 个项目
+2026-04-13 17:50:26,840 [INFO] [Level 2] 嗅探页面: https://www.stonelodgeacademy.com/movie/cuowu.html
+2026-04-13 17:50:27,292 [INFO] [Level 2] 找到播放链接: https://www.stonelodgeacademy.com/play/cuowu-1.html
+2026-04-13 17:50:29,361 [INFO] [Level 3] 提取视频源: https://www.stonelodgeacademy.com/play/cuowu-1.html
+2026-04-13 17:50:30,507 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/e1wr0gjb/index.m3u8
+2026-04-13 17:50:30,508 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/e1wr0gjb/index.m3u8
+2026-04-13 17:50:31,203 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/hls/e1wr0gjb/index.m3u8
+2026-04-13 17:50:50,229 [INFO] [Level 3] 最终视频源: https://v.gsuus.com/play/e1wr0gjb/index.m3u8
+2026-04-13 17:50:50,240 [INFO] 已保存: HD
+HD | https://v.gsuus.com/play/e1wr0gjb/index.m3u8
+2026-04-13 17:50:50,240 [INFO] [下载] 开始: HD
+HD → https://v.gsuus.com/play/e1wr0gjb/index.m3u8
+2026-04-13 17:51:01,406 [ERROR] [下载] yt-dlp 返回错误 (code=1): HD
+HD
+stderr: ERROR: Unable to download video: [Errno 22] Invalid argument: 'C:\\Users\\admin\\Desktop\\爬虫测试\\video\\downloads\\HD\nHD.mp4.ytdl'
+
+2026-04-13 17:51:06,133 [INFO] [Level 2] 嗅探页面: https://www.stonelodgeacademy.com/movie/zhimingzhuixiong.html
+2026-04-13 17:51:06,871 [INFO] [Level 2] 找到播放链接: https://www.stonelodgeacademy.com/play/zhimingzhuixiong-1.html
+2026-04-13 17:51:09,451 [INFO] [Level 3] 提取视频源: https://www.stonelodgeacademy.com/play/zhimingzhuixiong-1.html
+2026-04-13 17:51:10,799 [INFO] [Level 3] 捕获到视频流: https://vodcnd03.myqqdd.com/20260413/3oNQce0f/index.m3u8
+2026-04-13 17:51:11,425 [INFO] [Level 3] 捕获到视频流: https://vodcnd03.myqqdd.com/20260413/3oNQce0f/index.m3u8
+2026-04-13 17:51:11,904 [INFO] [Level 3] 捕获到视频流: https://vodcnd03.myqqdd.com/20260413/3oNQce0f/2903kb/hls/index.m3u8
+2026-04-13 17:51:30,264 [INFO] [Level 3] 最终视频源: https://vodcnd03.myqqdd.com/20260413/3oNQce0f/index.m3u8
+2026-04-13 17:51:30,279 [INFO] 已保存: HD
+HD | https://vodcnd03.myqqdd.com/20260413/3oNQce0f/index.m3u8
+2026-04-13 17:51:30,280 [INFO] [下载] 开始: HD
+HD → https://vodcnd03.myqqdd.com/20260413/3oNQce0f/index.m3u8
+2026-04-13 17:51:36,209 [ERROR] [下载] yt-dlp 返回错误 (code=1): HD
+HD
+stderr: ERROR: Unable to download video: [Errno 22] Invalid argument: 'C:\\Users\\admin\\Desktop\\爬虫测试\\video\\downloads\\HD\nHD.mp4.ytdl'
+
+2026-04-13 17:51:39,693 [INFO] [Level 2] 嗅探页面: https://www.stonelodgeacademy.com/movie/niliuxiadehenji.html
+2026-04-13 17:51:40,238 [INFO] [Level 2] 找到播放链接: https://www.stonelodgeacademy.com/play/niliuxiadehenji-1.html
+2026-04-13 17:51:44,262 [INFO] [Level 3] 提取视频源: https://www.stonelodgeacademy.com/play/niliuxiadehenji-1.html
+2026-04-13 17:51:45,376 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/e5y9lrZe/index.m3u8
+2026-04-13 17:51:46,616 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/hls/e5y9lrZe/index.m3u8
+2026-04-13 17:52:04,617 [INFO] [Level 3] 最终视频源: https://v.gsuus.com/play/e5y9lrZe/index.m3u8
+2026-04-13 17:52:04,639 [INFO] 已保存: HD
+HD | https://v.gsuus.com/play/e5y9lrZe/index.m3u8
+2026-04-13 17:52:04,641 [INFO] [下载] 开始: HD
+HD → https://v.gsuus.com/play/e5y9lrZe/index.m3u8
+2026-04-13 17:52:20,427 [ERROR] [下载] yt-dlp 返回错误 (code=1): HD
+HD
+stderr: ERROR: Unable to download video: [Errno 22] Invalid argument: 'C:\\Users\\admin\\Desktop\\爬虫测试\\video\\downloads\\HD\nHD.mp4.ytdl'
+
+2026-04-13 17:52:20,428 [INFO] [Level 1] 访问分类页: https://www.stonelodgeacademy.com/anime/
+2026-04-13 17:52:39,022 [INFO] [Level 1] 当前页面标题: 动漫 - 达达兔影院
+2026-04-13 17:52:39,445 [INFO] [Level 1] 使用选择器 'a.video-thumb' 找到 36 个项目
+2026-04-13 17:52:44,049 [INFO] [Level 2] 嗅探页面: https://www.stonelodgeacademy.com/anime/quanminzhuanzhi-wozujianlebossjuntuan.html
+2026-04-13 17:52:44,688 [INFO] [Level 2] 找到播放链接: https://www.stonelodgeacademy.com/play/quanminzhuanzhi-wozujianlebossjuntuan-1.html
+2026-04-13 17:52:46,888 [INFO] [Level 3] 提取视频源: https://www.stonelodgeacademy.com/play/quanminzhuanzhi-wozujianlebossjuntuan-1.html
+2026-04-13 17:52:48,847 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/7axQY43b/index.m3u8
+2026-04-13 17:52:49,159 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/hls/7axQY43b/index.m3u8
+2026-04-13 17:53:09,177 [INFO] [Level 3] 最终视频源: https://v.gsuus.com/play/7axQY43b/index.m3u8
+2026-04-13 17:53:09,192 [INFO] 已保存: HD
+HD | https://v.gsuus.com/play/7axQY43b/index.m3u8
+2026-04-13 17:53:09,193 [INFO] [下载] 开始: HD
+HD → https://v.gsuus.com/play/7axQY43b/index.m3u8
+2026-04-13 17:53:22,008 [ERROR] [下载] yt-dlp 返回错误 (code=1): HD
+HD
+stderr: ERROR: Unable to download video: [Errno 22] Invalid argument: 'C:\\Users\\admin\\Desktop\\爬虫测试\\video\\downloads\\HD\nHD.mp4.ytdl'
+
+2026-04-13 17:53:26,921 [INFO] [Level 2] 嗅探页面: https://www.stonelodgeacademy.com/anime/kaijusongwaigua-yewudile.html
+2026-04-13 17:53:27,593 [INFO] [Level 2] 找到播放链接: https://www.stonelodgeacademy.com/play/kaijusongwaigua-yewudile-1.html
+2026-04-13 17:53:32,145 [INFO] [Level 3] 提取视频源: https://www.stonelodgeacademy.com/play/kaijusongwaigua-yewudile-1.html
+2026-04-13 17:53:32,657 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/DbDB7zne/index.m3u8
+2026-04-13 17:53:35,787 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/hls/DbDB7zne/index.m3u8
+2026-04-13 17:53:40,868 [ERROR] [Level 3] 视频源提取失败: https://www.stonelodgeacademy.com/play/kaijusongwaigua-yewudile-1.html — : no running event loop
+2026-04-13 17:53:41,254 [INFO] 收到终止信号，爬虫退出
+2026-04-13 17:53:41,264 [ERROR] Future exception was never retrieved
+future: <Future finished exception=TargetClosedError('Target page, context or browser has been closed')>
+playwright._impl._errors.TargetClosedError: Target page, context or browser has been closed
+2026-04-13 17:55:59,935 [INFO] 配置已加载: C:\Users\admin\Desktop\爬虫测试\video\config.yaml
+2026-04-13 17:55:59,937 [INFO] 数据库初始化完成: C:\Users\admin\Desktop\爬虫测试\video\data\movies.db
+2026-04-13 17:55:59,937 [INFO] 爬虫启动 | 抓取间隔: 30 分钟 | 分类数: 2
+2026-04-13 17:56:01,060 [INFO] [Level 1] 访问分类页: https://www.stonelodgeacademy.com/movie/
+2026-04-13 17:56:08,326 [INFO] [Level 1] 当前页面标题: 电影 - 达达兔影院
+2026-04-13 17:56:08,773 [INFO] [Level 1] 使用选择器 'a.video-thumb' 找到 36 个项目
+2026-04-13 17:56:08,775 [INFO] [Level 1] 访问分类页: https://www.stonelodgeacademy.com/anime/
+2026-04-13 17:56:27,025 [INFO] [Level 1] 当前页面标题: 动漫 - 达达兔影院
+2026-04-13 17:56:27,448 [INFO] [Level 1] 使用选择器 'a.video-thumb' 找到 36 个项目
+2026-04-13 17:56:30,461 [INFO] [Level 2] 嗅探页面: https://www.stonelodgeacademy.com/anime/kaijusongwaigua-yewudile.html
+2026-04-13 17:56:30,718 [INFO] [Level 2] 找到播放链接: https://www.stonelodgeacademy.com/play/kaijusongwaigua-yewudile-1.html
+2026-04-13 17:56:33,048 [INFO] [Level 3] 提取视频源: https://www.stonelodgeacademy.com/play/kaijusongwaigua-yewudile-1.html
+2026-04-13 17:56:34,252 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/DbDB7zne/index.m3u8
+2026-04-13 17:56:34,254 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/DbDB7zne/index.m3u8
+2026-04-13 17:56:34,598 [INFO] [Level 3] 捕获到视频流: https://v.gsuus.com/play/hls/DbDB7zne/index.m3u8
+2026-04-13 17:56:54,499 [INFO] [Level 3] 最终视频源: https://v.gsuus.com/play/DbDB7zne/index.m3u8
+2026-04-13 17:56:54,525 [INFO] 已保存: 开局送外挂，爷无敌了 | https://v.gsuus.com/play/DbDB7zne/index.m3u8
+2026-04-13 17:56:54,528 [INFO] [下载] 开始: 开局送外挂，爷无敌了 → https://v.gsuus.com/play/DbDB7zne/index.m3u8
+2026-04-13 18:02:58,117 [INFO] 收到终止信号，爬虫退出
+2026-04-13 23:35:18,769 [INFO] 配置已加载: C:\Users\25437\Desktop\video\video\config.yaml
+2026-04-13 23:35:18,770 [INFO] 数据库初始化完成: C:\Users\25437\Desktop\video\video\data\movies.db
+2026-04-13 23:35:18,770 [INFO] 爬虫启动 | 抓取间隔: 30 分钟 | 分类数: 1
+2026-04-13 23:35:18,770 [INFO] 代理已启用: http://127.0.0.1:7890
+2026-04-13 23:35:20,418 [INFO] [Level 1] 访问分类页: https://supjav.com/zh/tag/3p4p?asgtbndr=1
+2026-04-13 23:35:38,802 [WARNING] [Level 1] 分类页未提取到任何影片: https://supjav.com/zh/tag/3p4p?asgtbndr=1
+2026-04-13 23:35:38,818 [INFO] [Level 1] 页面全部链接前 20 条（调试用）:
+  https://www.cloudflare.com/?utm_source=challenge&utm_campaign=m
+  https://www.cloudflare.com/zh-cn/privacypolicy/
+2026-04-13 23:35:38,900 [INFO] 会话状态已保存: C:\Users\25437\Desktop\video\video\auth.json
+2026-04-13 23:35:39,092 [INFO] 本轮抓取完成
+2026-04-13 23:35:39,092 [INFO] 下次抓取将在 30 分钟后开始...
+2026-04-13 23:36:08,850 [INFO] 收到终止信号，爬虫退出
+2026-04-13 23:36:14,291 [INFO] 配置已加载: C:\Users\25437\Desktop\video\video\config.yaml
+2026-04-13 23:36:14,292 [INFO] 数据库初始化完成: C:\Users\25437\Desktop\video\video\data\movies.db
+2026-04-13 23:36:14,292 [INFO] 爬虫启动 | 抓取间隔: 30 分钟 | 分类数: 1
+2026-04-13 23:36:14,292 [INFO] 代理已启用: http://127.0.0.1:7890
+2026-04-13 23:36:14,846 [INFO] 已加载持久化状态: C:\Users\25437\Desktop\video\video\auth.json
+2026-04-13 23:36:15,110 [INFO] [Level 1] 访问分类页: https://supjav.com/zh/tag/3p4p?asgtbndr=1
+2026-04-13 23:36:33,489 [WARNING] [Level 1] 分类页未提取到任何影片: https://supjav.com/zh/tag/3p4p?asgtbndr=1
+2026-04-13 23:36:33,502 [INFO] [Level 1] 页面全部链接前 20 条（调试用）:
+  https://www.cloudflare.com/?utm_source=challenge&utm_campaign=m
+  https://www.cloudflare.com/zh-cn/privacypolicy/
+2026-04-13 23:36:33,566 [INFO] 会话状态已保存: C:\Users\25437\Desktop\video\video\auth.json
+2026-04-13 23:36:33,761 [INFO] 本轮抓取完成
+2026-04-13 23:36:33,761 [INFO] 下次抓取将在 30 分钟后开始...
+2026-04-13 23:50:23,625 [INFO] 收到终止信号，爬虫退出
+2026-04-13 23:50:25,223 [INFO] 配置已加载: C:\Users\25437\Desktop\video\video\config.yaml
+2026-04-13 23:50:25,224 [INFO] 数据库初始化完成: C:\Users\25437\Desktop\video\video\data\movies.db
+2026-04-13 23:50:25,224 [INFO] 爬虫启动 | 抓取间隔: 30 分钟 | 分类数: 1
+2026-04-13 23:50:25,224 [INFO] 代理已启用: http://127.0.0.1:7890
+2026-04-13 23:50:25,795 [INFO] 已加载持久化状态: C:\Users\25437\Desktop\video\video\auth.json
+2026-04-13 23:50:26,057 [INFO] [Level 1] 访问分类页: https://supjav.com/zh/tag/3p4p?asgtbndr=1
+2026-04-13 23:50:44,446 [INFO] [Content] 等待页面真实内容加载（选择器: div.post）...
+2026-04-13 23:51:14,456 [WARNING] [Content] 等待 30 秒后列表容器 'div.post' 仍未出现，页面可能尚未准备好
+2026-04-13 23:51:16,467 [WARNING] [Level 1] 分类页未提取到任何影片: https://supjav.com/zh/tag/3p4p?asgtbndr=1
+2026-04-13 23:51:16,481 [INFO] [Level 1] 页面全部链接前 20 条（调试用）:
+  https://www.cloudflare.com/?utm_source=challenge&utm_campaign=m
+  https://www.cloudflare.com/zh-cn/privacypolicy/
+2026-04-13 23:51:16,548 [INFO] 会话状态已保存: C:\Users\25437\Desktop\video\video\auth.json
+2026-04-13 23:51:16,736 [INFO] 本轮抓取完成
+2026-04-13 23:51:16,736 [INFO] 下次抓取将在 30 分钟后开始...
+2026-04-13 23:51:26,729 [INFO] 收到终止信号，爬虫退出
+2026-04-13 23:51:28,445 [INFO] 配置已加载: C:\Users\25437\Desktop\video\video\config.yaml
+2026-04-13 23:51:28,446 [INFO] 数据库初始化完成: C:\Users\25437\Desktop\video\video\data\movies.db
+2026-04-13 23:51:28,447 [INFO] 爬虫启动 | 抓取间隔: 30 分钟 | 分类数: 1
+2026-04-13 23:51:28,447 [INFO] 代理已启用: http://127.0.0.1:7890
+2026-04-13 23:51:29,011 [INFO] 已加载持久化状态: C:\Users\25437\Desktop\video\video\auth.json
+2026-04-13 23:51:29,280 [INFO] [Level 1] 访问分类页: https://supjav.com/zh/tag/3p4p?asgtbndr=1
+2026-04-13 23:51:47,633 [INFO] [Content] 等待页面真实内容加载（选择器: div.post）...
+2026-04-13 23:52:01,275 [ERROR] [Level 1] 分类页抓取失败: https://supjav.com/zh/tag/3p4p?asgtbndr=1 — Page.wait_for_selector: Target page, context or browser has been closed
+Call log:
+  - waiting for locator("div.post") to be visible
+    - waiting for" https://supjav.com/zh/tag/3p4p?asgtbndr=1" navigation to finish...
+    - navigated to "https://supjav.com/zh/tag/3p4p?asgtbndr=1"
+
+2026-04-13 23:52:01,426 [INFO] 会话状态已保存: C:\Users\25437\Desktop\video\video\auth.json
+2026-04-13 23:52:01,613 [INFO] 本轮抓取完成
+2026-04-13 23:52:01,614 [INFO] 下次抓取将在 30 分钟后开始...
+2026-04-13 23:52:02,281 [INFO] 收到终止信号，爬虫退出

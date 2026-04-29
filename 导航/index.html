@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>导航站</title>
+<link rel="stylesheet" href="https://unpkg.com/element-plus@2.4.4/dist/index.css">
+<link rel="stylesheet" href="https://unpkg.com/swiper@11.1.1/swiper-bundle.min.css">
+<script src="https://unpkg.com/vue@3.4.15/dist/vue.global.prod.js"></script>
+<script src="https://unpkg.com/element-plus@2.4.4/dist/index.full.min.js"></script>
+<script src="https://unpkg.com/swiper@11.1.1/swiper-bundle.min.js"></script>
+<style>
+:root{--bg-page:#f5f7fa;--bg-sidebar:#2c2e3b;--bg-card:#fff;--bg-main:#f5f7fa;--text-primary:#303133;--text-secondary:#909399;--text-sidebar:#e0e0e0;--border-color:#eee;--shadow-hover:0 10px 20px rgba(0,0,0,.1);--banner-shadow:0 4px 24px rgba(0,0,0,.12)}
+.dark{--bg-page:#18191c;--bg-sidebar:#232428;--bg-card:#232428;--bg-main:#18191c;--text-primary:#f0f0f0;--text-secondary:#8a8a8a;--text-sidebar:#ccc;--border-color:#333;--shadow-hover:0 10px 20px rgba(0,0,0,.5);--banner-shadow:0 4px 30px rgba(0,0,0,.6)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg-page);color:var(--text-primary);transition:background .4s,color .4s}
+.app-wrapper{display:flex;min-height:100vh}
+.sidebar{width:220px;background:var(--bg-sidebar);color:var(--text-sidebar);position:fixed;top:0;left:0;bottom:0;z-index:100;overflow-y:auto;transition:background .4s}
+.sidebar-logo{padding:24px 20px;font-size:20px;font-weight:700;letter-spacing:1px;border-bottom:1px solid rgba(255,255,255,.08);text-align:center}
+.sidebar-logo span{color:#409eff}
+.sidebar-menu{padding:12px 0}
+.sidebar-item{padding:12px 24px;cursor:pointer;font-size:14px;transition:all .2s;display:flex;align-items:center;gap:8px;border-left:3px solid transparent}
+.sidebar-item:hover,.sidebar-item.active{background:rgba(255,255,255,.06);border-left-color:#409eff;color:#fff}
+.sidebar-item .count{margin-left:auto;background:rgba(255,255,255,.1);border-radius:10px;padding:2px 8px;font-size:12px}
+.main-content{margin-left:220px;flex:1;padding:24px 32px;min-height:100vh;background:var(--bg-main);transition:background .4s}
+
+/* ── Swiper 3D Coverflow Banner ── */
+.banner-wrap{max-width:1100px;margin:0 auto 32px;padding-bottom:36px}
+.banner-wrap .swiper{padding:20px 0 50px}
+.banner-wrap .swiper-slide{width:65%;height:300px;border-radius:12px;overflow:hidden;box-shadow:var(--banner-shadow);transition:box-shadow .4s;cursor:pointer}
+.banner-wrap .swiper-slide img{width:100%;height:100%;object-fit:cover;display:block;transition:filter .4s;border-radius:12px}
+.banner-wrap .swiper-slide:not(.swiper-slide-active) img{filter:brightness(.6)}
+.banner-wrap .swiper-slide-active{box-shadow:var(--banner-shadow),0 0 0 3px rgba(64,158,255,.3)}
+.banner-wrap .swiper-pagination-bullet{width:10px;height:10px;background:rgba(0,0,0,.25);opacity:1;transition:all .3s}
+.banner-wrap .swiper-pagination-bullet-active{background:#409eff;transform:scale(1.3)}
+.dark .banner-wrap .swiper-pagination-bullet{background:rgba(255,255,255,.25)}
+.dark .banner-wrap .swiper-pagination-bullet-active{background:#409eff}
+
+/* Swiper navigation arrows */
+.banner-wrap .swiper-button-next,
+.banner-wrap .swiper-button-prev{color:#fff !important;background:rgba(0,0,0,.35);width:40px;height:40px;border-radius:50%;transition:all .3s}
+.banner-wrap .swiper-button-next:hover,
+.banner-wrap .swiper-button-prev:hover{background:rgba(0,0,0,.55)}
+.banner-wrap .swiper-button-next::after,
+.banner-wrap .swiper-button-prev::after{font-size:18px;font-weight:700}
+@media(max-width:768px){
+  .banner-wrap .swiper-button-next,
+  .banner-wrap .swiper-button-prev{display:none}
+}
+
+.section-anchor{scroll-margin-top:20px}
+.section-title{font-size:18px;font-weight:600;margin:28px 0 16px;padding-left:12px;border-left:4px solid #409eff;color:var(--text-primary)}
+.link-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;max-width:1100px;margin:0 auto}
+.link-card{background:var(--bg-card);border:1px solid var(--border-color);border-radius:8px;padding:16px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:all .3s ease;text-decoration:none;color:var(--text-primary)}
+.link-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover);border-color:#409eff}
+.link-card .card-icon{width:40px;height:40px;border-radius:10px;object-fit:cover;flex-shrink:0;background:#f0f2f5}
+.link-card .card-info{flex:1;min-width:0}
+.link-card .card-title{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.link-card .card-desc{font-size:12px;color:var(--text-secondary);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.theme-toggle{position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:200;width:44px;height:44px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 4px 12px rgba(0,0,0,.15);transition:all .3s;background:var(--bg-card);color:var(--text-primary)}
+.theme-toggle:hover{transform:translateY(-50%) scale(1.1)}
+.popover-detail{max-width:300px;line-height:1.7;font-size:13px;color:var(--text-secondary)}
+@media(max-width:768px){
+  .sidebar{width:60px}.sidebar-logo{font-size:14px;padding:16px 8px}.sidebar-logo span{display:none}
+  .sidebar-item{padding:12px 8px;justify-content:center;font-size:0}.sidebar-item .count{display:none}
+  .main-content{margin-left:60px;padding:16px}
+  .link-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .banner-wrap .swiper{padding:10px 0 40px}
+  .banner-wrap .swiper-slide{width:80%;height:200px}
+  .theme-toggle{right:10px;width:38px;height:38px;font-size:18px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <button class="theme-toggle" @click="toggleTheme" :title="isDark?'切换到日间模式':'切换到夜间模式'">{{isDark?'☀':'☾'}}</button>
+  <div class="app-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-logo"><span>Navigate</span> Pro</div>
+      <div class="sidebar-menu">
+        <div class="sidebar-item" :class="{active:activeCat===0}" @click="scrollToCat(0)">☰ 全部 <span class="count">{{allLinks.length}}</span></div>
+        <div v-for="c in categories" :key="c.id" class="sidebar-item" :class="{active:activeCat===c.id}" @click="scrollToCat(c.id)">★ {{c.name}} <span class="count">{{c.links.length}}</span></div>
+      </div>
+    </aside>
+    <main class="main-content" ref="mainRef">
+      <!-- Swiper 3D Coverflow -->
+      <div class="banner-wrap" v-if="banners.length">
+        <div class="swiper" ref="swiperRef">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide" v-for="b in banners" :key="b.id" :data-url="b.link_url">
+              <img :src="b.img_url" :alt="b.link_url">
+            </div>
+          </div>
+          <div class="swiper-button-prev"></div>
+          <div class="swiper-button-next"></div>
+          <div class="swiper-pagination"></div>
+        </div>
+      </div>
+
+      <!-- All categories always rendered -->
+      <template v-for="cat in categories" :key="cat.id">
+        <div :id="'cat-'+cat.id" class="section-anchor">
+          <div class="section-title">{{cat.name}}</div>
+          <div class="link-grid">
+            <el-popover v-for="link in cat.links" :key="link.id" placement="top" :width="300" trigger="hover" :show-after="300">
+              <template #reference>
+                <a class="link-card" :href="link.url" target="_blank" rel="noopener">
+                  <img class="card-icon" :src="link.icon" :alt="link.title" @error="e=>e.target.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22><rect fill=%22%23409eff%22 width=%2240%22 height=%2240%22 rx=%228%22/><text x=%2220%22 y=%2226%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2218%22>'+link.title[0]+'</text></svg>'">
+                  <div class="card-info">
+                    <div class="card-title">{{link.title}}</div>
+                    <div class="card-desc">{{link.desc}}</div>
+                  </div>
+                </a>
+              </template>
+              <div class="popover-detail">{{link.detail||'暂无详细介绍'}}</div>
+            </el-popover>
+          </div>
+        </div>
+      </template>
+    </main>
+  </div>
+</div>
+<script>
+const{createApp,ref,computed,onMounted,onUnmounted,nextTick}=Vue;
+createApp({
+  setup(){
+    const isDark=ref(localStorage.getItem('theme')==='dark');
+    const categories=ref([]);
+    const banners=ref([]);
+    const activeCat=ref(0);
+    const mainRef=ref(null);
+    const swiperRef=ref(null);
+    let observer=null;
+    let swiperInstance=null;
+
+    function toggleTheme(){
+      isDark.value=!isDark.value;
+      document.documentElement.classList.toggle('dark',isDark.value);
+      localStorage.setItem('theme',isDark.value?'dark':'light');
+    }
+
+    const allLinks=computed(()=>{const r=[];categories.value.forEach(c=>c.links.forEach(l=>r.push(l)));return r;});
+
+    /* ── Init Swiper 3D Coverflow ── */
+    function initSwiper(){
+      if(swiperInstance) swiperInstance.destroy(true,true);
+      nextTick(()=>{
+        if(!swiperRef.value) return;
+        const el=swiperRef.value;
+        swiperInstance=new Swiper(el,{
+          effect:'coverflow',
+          grabCursor:true,
+          centeredSlides:true,
+          slidesPerView:'auto',
+          loop:true,
+          loopedSlides:5,
+          speed:800,
+          autoplay:{delay:3000,disableOnInteraction:false},
+          coverflowEffect:{
+            rotate:35,
+            stretch:10,
+            depth:400,
+            modifier:1.2,
+            slideShadows:true
+          },
+          navigation:{nextEl:el.querySelector('.swiper-button-next'),prevEl:el.querySelector('.swiper-button-prev')},
+          pagination:{el:el.querySelector('.swiper-pagination'),clickable:true},
+          breakpoints:{
+            0:{coverflowEffect:{rotate:20,stretch:5,depth:200,modifier:1}},
+            768:{coverflowEffect:{rotate:35,stretch:10,depth:400,modifier:1.2}}
+          },
+          preventClicks:true,
+          preventClicksPropagation:true,
+          on:{
+            click(swiper,event){
+              const slide=swiper.clickedSlide;
+              if(!slide) return;
+              const url=slide.getAttribute('data-url');
+              console.log("被点击的 Slide URL:", url);
+              if(url&&url.startsWith('http')) window.open(url,'_blank');
+            }
+          }
+        });
+      });
+    }
+
+    /* ── Anchor scroll ── */
+    function scrollToCat(id){
+      activeCat.value=id;
+      if(id===0){window.scrollTo({top:0,behavior:'smooth'});return;}
+      nextTick(()=>{
+        const el=document.getElementById('cat-'+id);
+        if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+      });
+    }
+
+    function setupObserver(){
+      if(observer) observer.disconnect();
+      observer=new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{
+          if(e.isIntersecting){
+            const id=parseInt(e.target.id.replace('cat-',''));
+            if(!isNaN(id)) activeCat.value=id;
+          }
+        });
+      },{rootMargin:'-80px 0px -60% 0px',threshold:0});
+      nextTick(()=>{
+        categories.value.forEach(c=>{
+          const el=document.getElementById('cat-'+c.id);
+          if(el) observer.observe(el);
+        });
+      });
+    }
+
+    async function fetchInit(){
+      const r=await fetch('/api/init');const d=await r.json();
+      categories.value=d.categories;banners.value=d.banners;
+      nextTick(()=>{setupObserver();initSwiper();});
+    }
+
+    onMounted(()=>{document.documentElement.classList.toggle('dark',isDark.value);fetchInit();});
+    onUnmounted(()=>{if(observer)observer.disconnect();if(swiperInstance)swiperInstance.destroy(true,true);});
+
+    return{isDark,toggleTheme,categories,banners,activeCat,allLinks,mainRef,swiperRef,scrollToCat};
+  }
+}).use(ElementPlus).mount('#app');
+</script>
+</body>
+</html>

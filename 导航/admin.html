@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>后台管理 - 导航站</title>
+<link rel="stylesheet" href="https://unpkg.com/element-plus@2.4.4/dist/index.css">
+<script src="https://unpkg.com/vue@3.4.15/dist/vue.global.prod.js"></script>
+<script src="https://unpkg.com/element-plus@2.4.4/dist/index.full.min.js"></script>
+<script src="https://unpkg.com/element-plus@2.4.4/dist/locale/zh-cn.min.js"></script>
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--text:#303133;--text2:#909399;--border:#eee}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.login-page{display:flex;align-items:center;justify-content:center;min-height:100vh;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%)}
+.login-box{width:400px;background:#fff;border-radius:16px;padding:40px;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.login-box h2{text-align:center;margin-bottom:8px;color:#303133;font-size:22px}
+.login-box .subtitle{text-align:center;color:#909399;font-size:13px;margin-bottom:28px}
+.login-box .field{margin-bottom:16px}
+.login-box .field label{display:block;font-size:13px;color:#606266;margin-bottom:6px}
+.login-box .field input{width:100%;padding:10px 14px;border:1px solid #dcdfe6;border-radius:8px;font-size:14px;outline:none;transition:border .2s}
+.login-box .field input:focus{border-color:#409eff}
+.captcha-row{display:flex;gap:10px;align-items:center}
+.captcha-row input{flex:1}
+.captcha-img{height:38px;min-width:120px;background:#f0f2f5;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;letter-spacing:3px;color:#409eff;cursor:pointer;user-select:none;padding:0 16px;border:1px solid #dcdfe6}
+.login-btn{width:100%;padding:11px;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border:none;border-radius:8px;font-size:15px;cursor:pointer;transition:opacity .2s;margin-top:4px}
+.login-btn:hover{opacity:.9}
+.login-btn:disabled{opacity:.5;cursor:not-allowed}
+.login-err{color:#f56c6c;font-size:13px;text-align:center;margin-top:12px}
+.admin-layout{display:flex;min-height:100vh}
+.admin-sider{width:200px;background:#2c2e3b;color:#e0e0e0;position:fixed;top:0;left:0;bottom:0;display:flex;flex-direction:column}
+.admin-sider .logo{padding:20px;font-size:18px;font-weight:700;text-align:center;border-bottom:1px solid rgba(255,255,255,.08)}
+.admin-sider .logo span{color:#409eff}
+.sider-nav{flex:1;padding:12px 0}
+.sider-item{padding:12px 20px;cursor:pointer;font-size:14px;transition:all .2s;border-left:3px solid transparent;display:flex;align-items:center;gap:8px}
+.sider-item:hover,.sider-item.active{background:rgba(255,255,255,.06);border-left-color:#409eff;color:#fff}
+.sider-logout{padding:16px 20px;border-top:1px solid rgba(255,255,255,.08);cursor:pointer;font-size:13px;text-align:center;transition:background .2s;color:#f56c6c}
+.sider-logout:hover{background:rgba(245,108,108,.1)}
+.admin-main{margin-left:200px;flex:1;padding:24px 32px}
+.stat-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}
+.stat-card{background:#fff;border-radius:10px;padding:24px;text-align:center;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.stat-card .num{font-size:32px;font-weight:700;color:#409eff}
+.stat-card .label{font-size:13px;color:#909399;margin-top:6px}
+.panel{background:#fff;border-radius:10px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,.06);margin-bottom:20px}
+.panel h3{font-size:16px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #eee}
+.atable{width:100%;border-collapse:collapse;font-size:13px}
+.atable th,.atable td{padding:10px 12px;border-bottom:1px solid #eee;text-align:left;vertical-align:middle}
+.atable th{background:#fafafa;font-weight:600}
+.abtn{padding:5px 14px;border-radius:4px;border:none;cursor:pointer;font-size:12px;margin-right:4px}
+.abtn.p{background:#409eff;color:#fff}
+.abtn.d{background:#f56c6c;color:#fff}
+.abtn.w{background:#e6a23c;color:#fff}
+.abtn.e{background:#909399;color:#fff}
+.frow{display:flex;gap:12px;margin-bottom:14px;flex-wrap:wrap;align-items:flex-end}
+.fg{display:flex;flex-direction:column;gap:4px;flex:1;min-width:160px}
+.fg label{font-size:12px;color:#909399}
+.fg input,.fg textarea,.fg select{padding:8px 10px;border:1px solid #dcdfe6;border-radius:6px;font-size:13px;outline:none}
+.fg input:focus,.fg textarea:focus{border-color:#409eff}
+.tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600}
+.tag-on{background:#f0f9eb;color:#67c23a}
+.tag-off{background:#fef0f0;color:#f56c6c}
+.tag-default{background:#ecf5ff;color:#409eff}
+.tag-expired{background:#f4f4f5;color:#909399}
+.tag-waiting{background:#fdf6ec;color:#e6a23c}
+.tag-active{background:#f0f9eb;color:#67c23a}
+@media(max-width:768px){.admin-sider{width:60px}.admin-sider .logo span{display:none}.sider-item{padding:12px 8px;justify-content:center;font-size:0}.sider-logout{font-size:0;padding:16px 8px}.admin-main{margin-left:60px;padding:16px}.stat-cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="app">
+  <el-config-provider :locale="zhCn">
+  <!-- Login Page -->
+  <div v-if="!token" class="login-page">
+    <div class="login-box">
+      <h2>后台管理系统</h2>
+      <p class="subtitle">导航站管理面板</p>
+      <div class="field">
+        <label>用户名</label>
+        <input v-model="loginForm.username" placeholder="请输入用户名" @keyup.enter="doLogin">
+      </div>
+      <div class="field">
+        <label>密码</label>
+        <input v-model="loginForm.password" type="password" placeholder="请输入密码" @keyup.enter="doLogin">
+      </div>
+      <div class="field">
+        <label>验证码</label>
+        <div class="captcha-row">
+          <input v-model="loginForm.captcha_code" placeholder="请输入计算结果" @keyup.enter="doLogin">
+          <div class="captcha-img" @click="loadCaptcha" title="点击刷新">{{captcha.question||'...'}}</div>
+        </div>
+      </div>
+      <button class="login-btn" @click="doLogin" :disabled="logging">{{logging?'登录中...':'登 录'}}</button>
+      <p v-if="loginErr" class="login-err">{{loginErr}}</p>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard -->
+  <div v-if="token" class="admin-layout">
+    <aside class="admin-sider">
+      <div class="logo"><span>Navigate</span> Admin</div>
+      <div class="sider-nav">
+        <div class="sider-item" :class="{active:tab==='dashboard'}" @click="tab='dashboard'"> 监控看板</div>
+        <div class="sider-item" :class="{active:tab==='cats'}" @click="tab='cats'"> 分类管理</div>
+        <div class="sider-item" :class="{active:tab==='links'}" @click="tab='links';loadLinks()"> 链接管理</div>
+        <div class="sider-item" :class="{active:tab==='banners'}" @click="tab='banners';loadBanners()"> 广告管理</div>
+      </div>
+      <div class="sider-logout" @click="doLogout">⏻ 退出登录</div>
+    </aside>
+    <main class="admin-main">
+      <!-- Dashboard -->
+      <template v-if="tab==='dashboard'">
+        <div class="stat-cards">
+          <div class="stat-card"><div class="num">{{dash.total_visits}}</div><div class="label">总访问量</div></div>
+          <div class="stat-card"><div class="num">{{dash.unique_ips}}</div><div class="label">独立 IP 数 (UV)</div></div>
+          <div class="stat-card"><div class="num">{{dash.top_visitors.length}}</div><div class="label">已记录 IP</div></div>
+        </div>
+        <div class="panel">
+          <h3>高频访客排行</h3>
+          <table class="atable">
+            <tr><th>排名</th><th>IP 地址</th><th>访问次数</th><th>最后访问</th></tr>
+            <tr v-for="(t,i) in dash.top_visitors" :key="i"><td>{{i+1}}</td><td>{{t.ip}}</td><td>{{t.visit_count}}</td><td>{{fmtTime(t.last_visit)}}</td></tr>
+            <tr v-if="!dash.top_visitors.length"><td colspan="4" style="text-align:center;color:#909399">暂无数据</td></tr>
+          </table>
+        </div>
+      </template>
+
+      <!-- Categories -->
+      <template v-if="tab==='cats'">
+        <div class="panel">
+          <h3>分类管理</h3>
+          <div class="frow">
+            <div class="fg"><label>分类名称</label><input v-model="newCat.name" placeholder="如：设计工具"></div>
+            <div class="fg"><label>排序权重</label><input v-model.number="newCat.sort_order" type="number"></div>
+            <button class="abtn p" @click="addCat">+ 添加分类</button>
+          </div>
+          <table class="atable">
+            <tr><th>ID</th><th>名称</th><th>排序</th><th>状态</th><th>操作</th></tr>
+            <tr v-for="c in cats" :key="c.id">
+              <td>{{c.id}}</td><td>{{c.name}}</td><td>{{c.sort_order}}</td>
+              <td><span class="tag" :class="c.is_enabled?'tag-on':'tag-off'">{{c.is_enabled?'启用':'禁用'}}</span></td>
+              <td style="white-space:nowrap">
+                <button class="abtn p" @click="openEditCat(c)">编辑</button>
+                <button class="abtn w" @click="toggleCat(c)">{{c.is_enabled?'禁用':'启用'}}</button>
+                <button class="abtn d" @click="delCat(c.id)">删除</button>
+              </td>
+            </tr>
+            <tr v-if="!cats.length"><td colspan="5" style="text-align:center;color:#909399">暂无分类</td></tr>
+          </table>
+        </div>
+        <!-- Edit Category Dialog -->
+        <el-dialog v-model="editCatVis" title="编辑分类" width="420px">
+          <el-form label-width="80px">
+            <el-form-item label="名称"><el-input v-model="editCatForm.name"></el-input></el-form-item>
+            <el-form-item label="排序"><el-input-number v-model="editCatForm.sort_order" :min="0"></el-input-number></el-form-item>
+            <el-form-item label="启用"><el-switch v-model="editCatForm.is_enabled"></el-switch></el-form-item>
+          </el-form>
+          <template #footer>
+            <el-button @click="editCatVis=false">取消</el-button>
+            <el-button type="primary" @click="saveEditCat">保存</el-button>
+          </template>
+        </el-dialog>
+      </template>
+
+      <!-- Links -->
+      <template v-if="tab==='links'">
+        <div class="panel">
+          <h3>添加链接</h3>
+          <div class="frow">
+            <div class="fg"><label>所属分类</label><select v-model.number="newLink.cat_id"><option v-for="c in cats" :key="c.id" :value="c.id">{{c.name}}</option></select></div>
+            <div class="fg"><label>标题</label><input v-model="newLink.title" placeholder="网站名称"></div>
+            <div class="fg"><label>URL</label><input v-model="newLink.url" placeholder="https://..."></div>
+          </div>
+          <div class="frow">
+            <div class="fg"><label>简短描述</label><input v-model="newLink.desc" placeholder="一句话介绍"></div>
+            <div class="fg"><label>图标URL</label><input v-model="newLink.icon" placeholder="https://...png"></div>
+          </div>
+          <div class="frow">
+            <div class="fg"><label>详细介绍（悬停展示）</label><textarea v-model="newLink.detail" rows="2" placeholder="约50字的功能描述..."></textarea></div>
+            <button class="abtn p" @click="addLink">+ 添加链接</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>链接列表</h3>
+          <table class="atable">
+            <tr><th>ID</th><th>分类</th><th>标题</th><th>URL</th><th>状态</th><th>操作</th></tr>
+            <tr v-for="l in links" :key="l.id">
+              <td>{{l.id}}</td><td>{{catName(l.cat_id)}}</td><td>{{l.title}}</td>
+              <td style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{l.url}}</td>
+              <td><span class="tag" :class="l.is_enabled?'tag-on':'tag-off'">{{l.is_enabled?'启用':'禁用'}}</span></td>
+              <td style="white-space:nowrap">
+                <button class="abtn p" @click="openEditLink(l)">编辑</button>
+                <button class="abtn w" @click="toggleLink(l)">{{l.is_enabled?'禁用':'启用'}}</button>
+                <button class="abtn d" @click="delLink(l.id)">删除</button>
+              </td>
+            </tr>
+            <tr v-if="!links.length"><td colspan="6" style="text-align:center;color:#909399">暂无链接</td></tr>
+          </table>
+        </div>
+        <!-- Edit Link Dialog -->
+        <el-dialog v-model="editLinkVis" title="编辑链接" width="600px">
+          <el-form label-width="90px">
+            <el-form-item label="所属分类">
+              <el-select v-model="editLinkForm.cat_id">
+                <el-option v-for="c in cats" :key="c.id" :label="c.name" :value="c.id"></el-option>
+              </el-select>
+            </el-form-item>
+            <el-form-item label="标题"><el-input v-model="editLinkForm.title"></el-input></el-form-item>
+            <el-form-item label="URL"><el-input v-model="editLinkForm.url"></el-input></el-form-item>
+            <el-form-item label="简短描述"><el-input v-model="editLinkForm.desc"></el-input></el-form-item>
+            <el-form-item label="图标URL"><el-input v-model="editLinkForm.icon"></el-input></el-form-item>
+            <el-form-item label="详细介绍"><el-input v-model="editLinkForm.detail" type="textarea" :rows="3"></el-input></el-form-item>
+            <el-form-item label="启用"><el-switch v-model="editLinkForm.is_enabled"></el-switch></el-form-item>
+          </el-form>
+          <template #footer>
+            <el-button @click="editLinkVis=false">取消</el-button>
+            <el-button type="primary" @click="saveEditLink">保存</el-button>
+          </template>
+        </el-dialog>
+      </template>
+
+      <!-- Banners -->
+      <template v-if="tab==='banners'">
+        <div class="panel">
+          <h3>添加广告</h3>
+          <div class="frow">
+            <div class="fg"><label>图片URL</label><input v-model="newBan.img_url" placeholder="https://...jpg"></div>
+            <div class="fg"><label>跳转URL</label><input v-model="newBan.link_url" placeholder="https://..."></div>
+            <div class="fg"><label>排序</label><input v-model.number="newBan.sort" type="number"></div>
+          </div>
+          <div class="frow">
+            <div class="fg">
+              <label>广告类型</label>
+              <select v-model="newBan.is_default">
+                <option :value="false">正式广告</option>
+                <option :value="true">默认补位广告</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label>档期时间（留空则不限制）</label>
+              <el-date-picker v-model="newBan.timeRange" type="datetimerange" start-placeholder="开始时间" end-placeholder="结束时间" value-format="YYYY-MM-DDTHH:mm:ss" style="width:100%"></el-date-picker>
+            </div>
+            <button class="abtn p" @click="addBanner">+ 添加广告</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>广告列表</h3>
+          <table class="atable">
+            <tr><th>ID</th><th>图片</th><th>跳转</th><th>排序</th><th>类型</th><th>档期</th><th>状态</th><th>操作</th></tr>
+            <tr v-for="b in banners" :key="b.id">
+              <td>{{b.id}}</td>
+              <td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{b.img_url}}</td>
+              <td style="max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{b.link_url}}</td>
+              <td>{{b.sort}}</td>
+              <td><span class="tag" :class="b.is_default?'tag-default':'tag-on'">{{b.is_default?'补位':'正式'}}</span></td>
+              <td style="font-size:12px;color:#909399">
+                <template v-if="b.start_time||b.end_time">
+                  <div v-if="b.start_time">{{fmtTime(b.start_time)}} 起</div>
+                  <div v-if="b.end_time">至 {{fmtTime(b.end_time)}}</div>
+                </template>
+                <span v-else>不限制</span>
+              </td>
+              <td>
+                <span v-if="!b.is_enabled" class="tag tag-off">手动禁用</span>
+                <span v-else-if="banStatus(b)==='waiting'" class="tag tag-waiting">未开始</span>
+                <span v-else-if="banStatus(b)==='active'" class="tag tag-active">展示中</span>
+                <span v-else-if="banStatus(b)==='expired'" class="tag tag-expired">已过期</span>
+              </td>
+              <td style="white-space:nowrap">
+                <button class="abtn p" @click="openEditBan(b)">编辑</button>
+                <button class="abtn w" @click="toggleBan(b)">{{b.is_enabled?'禁用':'启用'}}</button>
+                <button class="abtn d" @click="delBanner(b.id)">删除</button>
+              </td>
+            </tr>
+            <tr v-if="!banners.length"><td colspan="8" style="text-align:center;color:#909399">暂无广告</td></tr>
+          </table>
+        </div>
+        <!-- Edit Banner Dialog -->
+        <el-dialog v-model="editBanVis" title="编辑广告" width="640px">
+          <el-form label-width="90px">
+            <el-form-item label="图片URL"><el-input v-model="editBanForm.img_url"></el-input></el-form-item>
+            <el-form-item label="跳转URL"><el-input v-model="editBanForm.link_url"></el-input></el-form-item>
+            <el-form-item label="排序"><el-input-number v-model="editBanForm.sort" :min="0"></el-input-number></el-form-item>
+            <el-form-item label="广告类型">
+              <el-select v-model="editBanForm.is_default">
+                <el-option label="正式广告" :value="false"></el-option>
+                <el-option label="默认补位广告" :value="true"></el-option>
+              </el-select>
+            </el-form-item>
+            <el-form-item label="档期时间">
+              <el-date-picker v-model="editBanForm.timeRange" type="datetimerange" start-placeholder="开始时间" end-placeholder="结束时间" value-format="YYYY-MM-DDTHH:mm:ss" style="width:100%"></el-date-picker>
+            </el-form-item>
+            <el-form-item label="手动开关"><el-switch v-model="editBanForm.is_enabled"></el-switch></el-form-item>
+          </el-form>
+          <template #footer>
+            <el-button @click="editBanVis=false">取消</el-button>
+            <el-button type="primary" @click="saveEditBan">保存</el-button>
+          </template>
+        </el-dialog>
+      </template>
+    </main>
+  </div>
+  </el-config-provider>
+</div>
+<script>
+const{createApp,ref,onMounted}=Vue;
+const zhCn=ElementPlus.localeZhCn;
+
+createApp({
+  setup(){
+    const token=ref(localStorage.getItem('admin_token')||'');
+    const loginForm=ref({username:'',password:'',captcha_id:'',captcha_code:''});
+    const loginErr=ref('');
+    const logging=ref(false);
+    const captcha=ref({captcha_id:'',question:''});
+    const tab=ref('dashboard');
+    const dash=ref({total_visits:0,unique_ips:0,top_visitors:[]});
+    const cats=ref([]);
+    const links=ref([]);
+    const banners=ref([]);
+    const newCat=ref({name:'',sort_order:0});
+    const newLink=ref({cat_id:1,title:'',url:'',desc:'',icon:'',detail:''});
+    const newBan=ref({img_url:'',link_url:'',sort:0,is_default:false,timeRange:null});
+
+    // Edit dialogs
+    const editCatVis=ref(false);
+    const editCatForm=ref({id:0,name:'',sort_order:0,is_enabled:true});
+    const editLinkVis=ref(false);
+    const editLinkForm=ref({id:0,cat_id:1,title:'',url:'',desc:'',icon:'',detail:'',is_enabled:true});
+    const editBanVis=ref(false);
+    const editBanForm=ref({id:0,img_url:'',link_url:'',sort:0,is_default:false,is_enabled:true,timeRange:null});
+
+    function authHeaders(){return {'Content-Type':'application/json','Authorization':'Bearer '+token.value};}
+    async function authFetch(url,opts={}){
+      opts.headers={...authHeaders(),...(opts.headers||{})};
+      const r=await fetch(url,opts);
+      if(r.status===401){doLogout();return null;}
+      return r;
+    }
+
+    async function loadCaptcha(){
+      const r=await fetch('/api/captcha');const d=await r.json();
+      captcha.value=d;loginForm.value.captcha_id=d.captcha_id;loginForm.value.captcha_code='';
+    }
+    async function doLogin(){
+      loginErr.value='';logging.value=true;
+      try{
+        const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(loginForm.value)});
+        if(!r.ok){const d=await r.json();loginErr.value=d.detail||'登录失败';loadCaptcha();return;}
+        const d=await r.json();token.value=d.token;localStorage.setItem('admin_token',d.token);
+        loadDashboard();loadCats();
+      }catch(e){loginErr.value='网络错误';loadCaptcha();}
+      finally{logging.value=false;}
+    }
+    function doLogout(){
+      token.value='';localStorage.removeItem('admin_token');
+      loginForm.value={username:'',password:'',captcha_id:'',captcha_code:''};loadCaptcha();
+    }
+
+    async function loadDashboard(){const r=await authFetch('/api/dashboard');if(r)dash.value=await r.json();}
+    async function loadCats(){const r=await fetch('/api/categories');cats.value=await r.json();}
+    async function loadLinks(){const r=await authFetch('/api/links');if(r)links.value=await r.json();}
+    async function loadBanners(){const r=await authFetch('/api/banners');if(r)banners.value=await r.json();}
+
+    // Categories CRUD
+    async function addCat(){await authFetch('/api/categories',{method:'POST',body:JSON.stringify(newCat.value)});newCat.value={name:'',sort_order:0};loadCats();}
+    async function delCat(id){if(!confirm('确认删除该分类及其下所有链接？'))return;await authFetch('/api/categories/'+id,{method:'DELETE'});loadCats();}
+    async function toggleCat(c){await authFetch('/api/categories/'+c.id,{method:'PUT',body:JSON.stringify({is_enabled:!c.is_enabled})});loadCats();}
+    function openEditCat(c){editCatForm.value={id:c.id,name:c.name,sort_order:c.sort_order,is_enabled:c.is_enabled};editCatVis.value=true;}
+    async function saveEditCat(){const f=editCatForm.value;await authFetch('/api/categories/'+f.id,{method:'PUT',body:JSON.stringify({name:f.name,sort_order:f.sort_order,is_enabled:f.is_enabled})});editCatVis.value=false;loadCats();}
+
+    // Links CRUD
+    async function addLink(){await authFetch('/api/links',{method:'POST',body:JSON.stringify(newLink.value)});newLink.value={cat_id:1,title:'',url:'',desc:'',icon:'',detail:''};loadLinks();}
+    async function delLink(id){if(!confirm('确认删除该链接？'))return;await authFetch('/api/links/'+id,{method:'DELETE'});loadLinks();}
+    async function toggleLink(l){await authFetch('/api/links/'+l.id,{method:'PUT',body:JSON.stringify({is_enabled:!l.is_enabled})});loadLinks();}
+    function openEditLink(l){editLinkForm.value={id:l.id,cat_id:l.cat_id,title:l.title,url:l.url,desc:l.desc,icon:l.icon,detail:l.detail,is_enabled:l.is_enabled};editLinkVis.value=true;}
+    async function saveEditLink(){const f=editLinkForm.value;await authFetch('/api/links/'+f.id,{method:'PUT',body:JSON.stringify({cat_id:f.cat_id,title:f.title,url:f.url,desc:f.desc,icon:f.icon,detail:f.detail,is_enabled:f.is_enabled})});editLinkVis.value=false;loadLinks();}
+
+    // Banners CRUD
+    async function addBanner(){
+      const body={img_url:newBan.value.img_url,link_url:newBan.value.link_url,sort:newBan.value.sort,is_default:newBan.value.is_default,
+        start_time:newBan.value.timeRange?newBan.value.timeRange[0]:null,
+        end_time:newBan.value.timeRange?newBan.value.timeRange[1]:null};
+      await authFetch('/api/banners',{method:'POST',body:JSON.stringify(body)});
+      newBan.value={img_url:'',link_url:'',sort:0,is_default:false,timeRange:null};loadBanners();
+    }
+    async function delBanner(id){if(!confirm('确认删除该广告？'))return;await authFetch('/api/banners/'+id,{method:'DELETE'});loadBanners();}
+    async function toggleBan(b){await authFetch('/api/banners/'+b.id,{method:'PUT',body:JSON.stringify({is_enabled:!b.is_enabled})});loadBanners();}
+    function openEditBan(b){
+      const tr=(b.start_time||b.end_time)?[b.start_time?b.start_time.replace('Z','').replace('T',' ').slice(0,19).replace(' ','T'):'',b.end_time?b.end_time.replace('Z','').replace('T',' ').slice(0,19).replace(' ','T'):'']:null;
+      editBanForm.value={id:b.id,img_url:b.img_url,link_url:b.link_url,sort:b.sort,is_default:b.is_default,is_enabled:b.is_enabled,timeRange:tr};
+      editBanVis.value=true;
+    }
+    async function saveEditBan(){
+      const f=editBanForm.value;
+      const body={img_url:f.img_url,link_url:f.link_url,sort:f.sort,is_default:f.is_default,is_enabled:f.is_enabled,
+        start_time:f.timeRange?f.timeRange[0]:null,
+        end_time:f.timeRange?f.timeRange[1]:null};
+      await authFetch('/api/banners/'+f.id,{method:'PUT',body:JSON.stringify(body)});
+      editBanVis.value=false;loadBanners();
+    }
+
+    function catName(id){const c=cats.value.find(x=>x.id===id);return c?c.name:'未知';}
+    function fmtTime(t){if(!t)return'-';return new Date(t).toLocaleString('zh-CN');}
+
+    function banStatus(b){
+      if(!b.is_enabled) return 'disabled';
+      const now=new Date();
+      if(b.start_time && new Date(b.start_time)>now) return 'waiting';
+      if(b.end_time && new Date(b.end_time)<=now) return 'expired';
+      return 'active';
+    }
+
+    onMounted(()=>{loadCaptcha();if(token.value){loadDashboard();loadCats();}});
+
+    return{token,loginForm,loginErr,logging,captcha,tab,dash,cats,links,banners,newCat,newLink,newBan,
+      editCatVis,editCatForm,editLinkVis,editLinkForm,editBanVis,editBanForm,
+      loadCaptcha,doLogin,doLogout,loadDashboard,loadCats,loadLinks,loadBanners,
+      addCat,delCat,toggleCat,openEditCat,saveEditCat,
+      addLink,delLink,toggleLink,openEditLink,saveEditLink,
+      addBanner,delBanner,toggleBan,openEditBan,saveEditBan,
+      catName,fmtTime,banStatus,zhCn};
+  }
+}).use(ElementPlus).mount('#app');
+</script>
+</body>
+</html>
